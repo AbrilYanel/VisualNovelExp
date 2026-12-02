@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Collections;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -11,11 +12,22 @@ public class Manager_Journal : MonoBehaviour
 
     [Header("UI")]
     public GameObject journalPanel;
-    public Transform contenedor;        // Vertical Layout Group
+    public Transform contenedor;        
     public GameObject entradaPrefab;
-    public TextMeshProUGUI textoVacio;  // "Mis conocimientos" inicial
+    public TextMeshProUGUI textoVacio; 
     public Animator animator;
     private bool estaAbierto = false;
+
+    [Header("Buscador y categorías")]
+    public TMP_InputField campoBusqueda;
+    public Button botonTodo;
+    public Button botonVocabulario;
+    public Button botonLetras;
+    public Color colorBotonActivo = Color.white;
+    public Color colorBotonInactivo = new Color(1f, 1f, 1f, 0.5f);
+
+    private CategoriaPalabra? filtroCategoria = null;   
+    private string textoBusqueda = "";                  
 
     [Header("Animación")]
     [Tooltip("Tiempo mínimo entre abrir y cerrar, para ignorar pulsaciones muy rápidas")]
@@ -23,11 +35,20 @@ public class Manager_Journal : MonoBehaviour
     private float proximoToggle;
     private Coroutine corrutinaCierre;
 
+    // Úsalo en los scripts del jugador para ignorar WASD, E, etc. mientras se escribe
+    public bool EscribiendoEnBuscador => campoBusqueda != null && campoBusqueda.isFocused;
+
     void Start()
     {
         journalPanel.SetActive(false);
         if (Partida.vistos.Add("journal_limpio")) journalData.LimpiarTodo();
+
+        if (campoBusqueda) campoBusqueda.onValueChanged.AddListener(AlCambiarBusqueda);
+        if (botonTodo) botonTodo.onClick.AddListener(() => CambiarCategoria(null));
+        if (botonVocabulario) botonVocabulario.onClick.AddListener(() => CambiarCategoria(CategoriaPalabra.Vocabulario));
+        if (botonLetras) botonLetras.onClick.AddListener(() => CambiarCategoria(CategoriaPalabra.LetrasNumeros));
     }
+
     void Update()
     {
         if (!Input.GetKeyDown(KeyCode.Tab)) return;
@@ -40,7 +61,6 @@ public class Manager_Journal : MonoBehaviour
 
     public void AbrirJournal()
     {
-        // Si había un cierre en curso, se cancela para que no apague el panel después
         if (corrutinaCierre != null) { StopCoroutine(corrutinaCierre); corrutinaCierre = null; }
 
         EventosJuego.Emitir("journal");
@@ -51,6 +71,11 @@ public class Manager_Journal : MonoBehaviour
             animator.ResetTrigger("Close");
             animator.SetTrigger("Open");
         }
+
+        filtroCategoria = null;
+        textoBusqueda = "";
+        if (campoBusqueda) campoBusqueda.SetTextWithoutNotify("");
+        ActualizarBotones();
         RefrescarLista();
 
         Cursor.lockState = CursorLockMode.None;
@@ -60,6 +85,8 @@ public class Manager_Journal : MonoBehaviour
     public void CerrarJournal()
     {
         estaAbierto = false;
+        if (campoBusqueda) campoBusqueda.DeactivateInputField();   
+
         if (animator)
         {
             animator.ResetTrigger("Open");
@@ -87,7 +114,6 @@ public class Manager_Journal : MonoBehaviour
 
         yield return null;
 
-        // Espera a que empiece "Close" (máximo 1 segundo)
         float t = 0f;
         while (!animator.GetCurrentAnimatorStateInfo(0).IsName("Close") && t < 1f)
         {
@@ -95,7 +121,6 @@ public class Manager_Journal : MonoBehaviour
             yield return null;
         }
 
-        // Espera a que "Close" termine
         while (animator.GetCurrentAnimatorStateInfo(0).IsName("Close") &&
                animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
             yield return null;
@@ -104,33 +129,120 @@ public class Manager_Journal : MonoBehaviour
         corrutinaCierre = null;
     }
 
+
+    void AlCambiarBusqueda(string texto)
+    {
+        textoBusqueda = Normalizar(texto);
+        RefrescarLista();
+    }
+
+    void CambiarCategoria(CategoriaPalabra? categoria)
+    {
+        filtroCategoria = categoria;
+        ActualizarBotones();
+        RefrescarLista();
+    }
+
+    void ActualizarBotones()
+    {
+        Pintar(botonTodo, filtroCategoria == null);
+        Pintar(botonVocabulario, filtroCategoria == CategoriaPalabra.Vocabulario);
+        Pintar(botonLetras, filtroCategoria == CategoriaPalabra.LetrasNumeros);
+    }
+
+    void Pintar(Button boton, bool activo)
+    {
+        if (boton && boton.image)
+            boton.image.color = activo ? colorBotonActivo : colorBotonInactivo;
+    }
+
+    bool CumpleFiltros(PalabraAprendida p)
+    {
+        if (filtroCategoria.HasValue && p.categoria != filtroCategoria.Value)
+            return false;
+
+        if (textoBusqueda.Length == 0)
+            return true;
+
+        return Normalizar(p.hiragana).Contains(textoBusqueda)
+            || Normalizar(p.romaji).Contains(textoBusqueda)
+            || Normalizar(p.traduccion).Contains(textoBusqueda);
+    }
+
+  
+    static string Normalizar(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return "";
+
+        s = s.ToLowerInvariant();
+        var sb = new StringBuilder(s.Length);
+        foreach (char c in s)
+        {
+            switch (c)
+            {
+                case 'á': case 'à': case 'ä': case 'â': case 'ā': sb.Append('a'); break;
+                case 'é': case 'è': case 'ë': case 'ê': case 'ē': sb.Append('e'); break;
+                case 'í': case 'ì': case 'ï': case 'î': case 'ī': sb.Append('i'); break;
+                case 'ó': case 'ò': case 'ö': case 'ô': case 'ō': sb.Append('o'); break;
+                case 'ú': case 'ù': case 'ü': case 'û': case 'ū': sb.Append('u'); break;
+                case 'ñ': sb.Append('n'); break;
+                default: sb.Append(c); break;
+            }
+        }
+        return sb.ToString().Trim();
+    }
+
+  
     void RefrescarLista()
     {
-        // Limpiar entradas anteriores
+      
         foreach (Transform t in contenedor)
             Destroy(t.gameObject);
 
-        if (journalData.palabrasAprendidas.Count == 0)
-        {
-            textoVacio.gameObject.SetActive(true);
-            textoVacio.text = "Todavía no has aprendido ninguna palabra.\n¡Habla con los NPCs!";
-            return;
-        }
+     
+        var lista = journalData.palabrasAprendidas;
+        int mostradas = 0;
 
-        textoVacio.gameObject.SetActive(false);
-
-        foreach (var palabra in journalData.palabrasAprendidas)
+        for (int i = 0; i < lista.Count; i++)
         {
+            PalabraAprendida palabra = lista[i];
+            if (!CumpleFiltros(palabra)) continue;
+
             GameObject entrada = Instantiate(entradaPrefab, contenedor);
             EntradaJournal ej = entrada.GetComponent<EntradaJournal>();
             ej.Configurar(palabra.hiragana, palabra.romaji, palabra.traduccion);
+            mostradas++;
+        }
+
+        if (mostradas == 0)
+        {
+            textoVacio.gameObject.SetActive(true);
+            textoVacio.text = lista.Count == 0
+                ? "Todavía no has aprendido ninguna palabra.\n¡Habla con los NPCs!"
+                : "No se encontró ninguna palabra con ese filtro.";
+        }
+        else
+        {
+            textoVacio.gameObject.SetActive(false);
         }
     }
 
-    // Llamás esto desde Manager_Minijuego al completar
     public void RegistrarPalabras(List<PalabraAprendida> palabras)
     {
-        foreach (var p in palabras)
-            journalData.AgregarPalabra(p);
+       
+        for (int i = palabras.Count - 1; i >= 0; i--)
+            journalData.AgregarPalabra(palabras[i]);
+    }
+
+    public void RegistrarLetra(string kana, string romaji, string detalle = "Hiragana")
+    {
+        journalData.AgregarPalabra(new PalabraAprendida
+        {
+            hiragana = kana,
+            romaji = romaji,
+            traduccion = detalle,
+            idFuente = "kana_" + kana,
+            categoria = CategoriaPalabra.LetrasNumeros
+        });
     }
 }

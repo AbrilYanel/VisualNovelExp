@@ -6,44 +6,30 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(CharacterController))]
 public class Player_Movement : MonoBehaviour
 {
-    // =====================================================================
-    //  VELOCIDADES
-    // =====================================================================
-    [Header("Velocidades (m/s)")]
+ 
+    [Header("Velocidades")]
     public float walkSpeed = 2.2f;
     public float runSpeed = 4.5f;
-    [Tooltip("Caminar hacia atrás es más lento que hacia adelante")]
+   
     [Range(0.3f, 1f)] public float multiplicadorRetroceso = 0.7f;
-    [Tooltip("Caminar de costado es un poco más lento")]
     [Range(0.3f, 1f)] public float multiplicadorLateral = 0.9f;
-    [Tooltip("Si está activo, solo se puede correr cuando te movés hacia adelante")]
     public bool soloCorrerAdelante = true;
 
     [Header("Suavizado del movimiento")]
-    [Tooltip("Qué tan rápido arrancás (m/s²). Más alto = más 'seco'")]
     public float aceleracion = 10f;
-    [Tooltip("Qué tan rápido frenás (m/s²)")]
     public float desaceleracion = 14f;
-    [Tooltip("Control en el aire (1 = igual que en el suelo)")]
-    [Range(0f, 1f)] public float controlEnAire = 0.4f;
+    [Range(0f, 1f)] private float controlEnAire = 0.4f;
 
-    // =====================================================================
-    //  GRAVEDAD
-    // =====================================================================
+   
     [Header("Gravedad")]
     public float gravedad = -9.81f;
     public float gravityMultiplier = 2f;
-    [Tooltip("Fuerza hacia abajo mientras estás en el suelo (evita que 'flote' en bordes y rampas)")]
     public float fuerzaPegadoSuelo = 2f;
     public float velocidadTerminal = 30f;
 
-    // =====================================================================
-    //  TAMAÑO DEL JUGADOR
-    // =====================================================================
-    [Header("Tamaño del jugador (Character Controller)")]
-    [Tooltip("Si está activo, el script setea las medidas del Character Controller de forma segura. " +
-             "IMPORTANTE: dejá la escala del Player en (1,1,1) y cambiá el tamaño desde acá.")]
-    public bool controlarMedidasDesdeScript = true;
+   
+    [Header("Tamaño del jugador")]
+    public bool controlarMedidas = true;
     [Tooltip("Altura total de la cápsula en metros")]
     public float alturaJugador = 1.7f;
     [Tooltip("Radio de la cápsula en metros")]
@@ -53,18 +39,11 @@ public class Player_Movement : MonoBehaviour
     [Tooltip("Si el Player tiene un CapsuleCollider extra, le copia el tamaño del Character Controller")]
     public bool sincronizarCapsuleCollider = true;
 
-    // =====================================================================
-    //  CÁMARA
-    // =====================================================================
-    [Header("Cámara (primera persona)")]
-    [Tooltip("Cámara hija del Player. Si lo dejás vacío busca una Camera entre los hijos.")]
+   
+    [Header("Cámara")]
     public Transform camaraJugador;
-    [Tooltip("Coloca la cámara a la altura de los ojos según el tamaño de la cápsula")]
     public bool ajustarAlturaCamara = true;
-    [Tooltip("Distancia desde el techo de la cápsula hasta los ojos")]
     public float distanciaOjosAlTecho = 0.12f;
-    [Tooltip("Distancia mínima de render de la cámara. El valor por defecto de Unity (0.3) es demasiado para un jugador chico: " +
-             "corta paredes y suelo cercanos. 0 = no modificar.")]
     public float nearClipCamara = 0.05f;
     [Tooltip("Balanceo suave de la cámara al caminar")]
     public bool usarHeadBob = true;
@@ -73,53 +52,34 @@ public class Player_Movement : MonoBehaviour
     [Tooltip("Cuánto más fuerte es el balanceo al correr")]
     public float multiplicadorBobCorrer = 1.5f;
 
-    // =====================================================================
-    //  SONIDO DE PASOS
-    // =====================================================================
+  
     public enum ModoPasos { PasoIndividual, LoopContinuo }
 
     [Header("Sonido de pasos")]
-    [Tooltip("PasoIndividual: un clip CORTO por cada paso (0.2 a 0.6 s), lo más realista.\n" +
-             "LoopContinuo: un clip largo con varios pasos que se repite mientras caminás y se apaga con un fundido al detenerte.")]
+  
     public ModoPasos modoPasos = ModoPasos.LoopContinuo;
-    [Tooltip("AudioSource que reproduce los pasos. Si lo dejás vacío se crea uno automáticamente.")]
     public AudioSource audioPasos;
-    [Tooltip("Arrastrá acá los clips de pasos. Se elige uno al azar (sin repetir el anterior).")]
     public AudioClip[] sonidosPasos;
-    [Tooltip("Sonido al caer desde una altura (opcional)")]
-    public AudioClip sonidoAterrizaje;
-    [Tooltip("Solo LoopContinuo: clip largo de caminata. Si lo dejás vacío usa el primer clip de 'Sonidos Pasos'.")]
+    private AudioClip sonidoAterrizaje;
     public AudioClip loopCaminata;
-    [Tooltip("Solo LoopContinuo: segundos que tarda en apagarse el sonido al detenerte")]
-    public float fundidoSalida = 0.15f;
-    [Tooltip("Solo LoopContinuo: segundos que tarda en subir el sonido al empezar a caminar")]
-    public float fundidoEntrada = 0.08f;
-    [Tooltip("Solo LoopContinuo: pitch al correr a máxima velocidad (el sonido se acelera)")]
-    [Range(1f, 2f)] public float pitchLoopCorrer = 1.3f;
-    [Range(0f, 1f)] public float volumenCaminar = 0.5f;
-    [Range(0f, 1f)] public float volumenCorrer = 0.8f;
-    [Range(0f, 1f)] public float volumenAterrizaje = 0.8f;
-    [Range(0.5f, 1.5f)] public float pitchMinimo = 0.92f;
-    [Range(0.5f, 1.5f)] public float pitchMaximo = 1.08f;
-    [Tooltip("Metros entre un paso y el siguiente al caminar")]
-    public float longitudPasoCaminar = 0.9f;
-    [Tooltip("Metros entre un paso y el siguiente al correr")]
-    public float longitudPasoCorrer = 1.4f;
-    [Tooltip("Por debajo de esta velocidad no suenan pasos")]
-    public float velocidadMinimaPasos = 0.3f;
-    [Tooltip("Velocidad de caída mínima para que suene el aterrizaje")]
-    public float velocidadMinimaAterrizaje = 4f;
+    private float fundidoSalida = 0.15f;
+    private float fundidoEntrada = 0.08f;
+    [Range(1f, 2f)] private float pitchLoopCorrer = 1.3f;
+    [Range(0f, 1f)] private float volumenCaminar = 0.5f;
+    [Range(0f, 1f)] private float volumenCorrer = 0.8f;
+    [Range(0f, 1f)] private float volumenAterrizaje = 0.8f;
+    [Range(0.5f, 1.5f)] private float pitchMinimo = 0.92f;
+    [Range(0.5f, 1.5f)] private float pitchMaximo = 1.08f;
+    private float longitudPasoCaminar = 0.9f;
+    private float longitudPasoCorrer = 1.4f;
+    private float velocidadMinimaPasos = 0.3f;
+    private float velocidadMinimaAterrizaje = 4f;
 
-    // =====================================================================
-    //  REINICIO RÁPIDO
-    // =====================================================================
-    [Header("Reinicio rápido")]
+    [Header("Reinicio")]
     [Tooltip("Tecla para reiniciar la partida")]
     public KeyCode teclaReiniciar = KeyCode.R;
-    [Tooltip("Requiere mantener presionado para evitar choques con la Entrevista (que también usa R)")]
     public bool requiereMantener = true;
     public float tiempoMantener = 1.2f;
-    [Tooltip("Si es true, también acepta Ctrl+R instantáneo")]
     public bool permitirCtrlRInstantaneo = true;
 
     // referencias para no pisar otras UIs
@@ -130,22 +90,19 @@ public class Player_Movement : MonoBehaviour
     private float holdTimer = 0f;
     private bool mostrandoCuenta = false;
 
-    // --- estado interno ---
     private CharacterController controller;
     private CapsuleCollider capsuleExtra;
     private Vector3 velocidadVertical;
-    private Vector2 velocidadLocal;          // x = lateral, y = adelante/atrás
+    private Vector2 velocidadLocal;          
     private bool estabaEnSuelo = true;
 
-    private float pasosRecorridos;           // contador continuo de pasos (también maneja el head bob)
+    private float pasosRecorridos;           // contador continuo de pasos
     private int ultimoPasoSonado;
     private int ultimoClipPaso = -1;
     private float intensidadBob;
     private Vector3 camaraPosBase;
 
-    // =====================================================================
-    //  CICLO DE VIDA
-    // =====================================================================
+   
     void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -154,7 +111,7 @@ public class Player_Movement : MonoBehaviour
         AplicarMedidas(true);
         AvisarSiHayEscala();
 
-        // AudioSource de pasos (2D, porque el oyente es el propio jugador)
+       
         if (audioPasos == null)
         {
             audioPasos = gameObject.AddComponent<AudioSource>();
@@ -194,7 +151,7 @@ public class Player_Movement : MonoBehaviour
 
     void OnDisable()
     {
-        // Si otro script desactiva el movimiento (diálogos, minijuegos), no dejamos el audio sonando
+       
         if (audioPasos != null) audioPasos.Stop();
 
         intensidadBob = 0f;
@@ -203,8 +160,7 @@ public class Player_Movement : MonoBehaviour
 
     void OnValidate()
     {
-        // Se ejecuta al tocar valores en el Inspector: mantiene todo coherente y
-        // permite ver la cápsula cambiar en la Scene sin darle Play.
+        
         walkSpeed = Mathf.Max(0f, walkSpeed);
         runSpeed = Mathf.Max(walkSpeed, runSpeed);
         alturaJugador = Mathf.Max(0.5f, alturaJugador);
@@ -217,7 +173,6 @@ public class Player_Movement : MonoBehaviour
 
     void Update()
     {
-        // Si el controller está desactivado no intentamos moverlo (evita el warning de consola)
         if (controller != null && controller.enabled)
             MoverJugador();
         else if (modoPasos == ModoPasos.LoopContinuo)
@@ -231,28 +186,23 @@ public class Player_Movement : MonoBehaviour
     void AplicarMedidas(bool reiniciarController)
     {
         if (controller == null) controller = GetComponent<CharacterController>();
-        if (controller == null || !controlarMedidasDesdeScript) return;
+        if (controller == null || !controlarMedidas) return;
 
         float radio = Mathf.Max(0.05f, radioJugador);
         float altura = Mathf.Max(radio * 2f, alturaJugador);
 
-        // 1) Step Offset mínimo mientras cambiamos la cápsula
         controller.stepOffset = 0.01f;
 
-        // 2) Radio primero y altura después (la altura nunca puede ser < 2 * radio)
         controller.radius = radio;
         controller.height = altura;
 
-        // Unity recomienda un Skin Width de ~10% del radio (0.08 con una cápsula chica traba el movimiento)
         controller.skinWidth = Mathf.Max(0.01f, radio * 0.1f);
 
-        // 3) Step Offset final, siempre dentro del límite "alto + radio * 2" (con la escala aplicada)
         float escalaY = Mathf.Abs(transform.lossyScale.y);
         float escalaXZ = Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
         float limite = controller.height * escalaY + controller.radius * escalaXZ * 2f;
         controller.stepOffset = Mathf.Min(alturaEscalon, limite * 0.5f);
 
-        // 4) CapsuleCollider extra (si existe) con el mismo tamaño
         if (capsuleExtra == null) capsuleExtra = GetComponent<CapsuleCollider>();
         if (sincronizarCapsuleCollider && capsuleExtra != null)
         {
@@ -262,7 +212,6 @@ public class Player_Movement : MonoBehaviour
             capsuleExtra.center = controller.center;
         }
 
-        // 5) Si había quedado "inactivo" por un error anterior, lo reiniciamos
         if (reiniciarController && Application.isPlaying && controller.enabled)
         {
             controller.enabled = false;
@@ -275,21 +224,19 @@ public class Player_Movement : MonoBehaviour
         Vector3 s = transform.lossyScale;
         if (Mathf.Abs(s.x - 1f) > 0.01f || Mathf.Abs(s.y - 1f) > 0.01f || Mathf.Abs(s.z - 1f) > 0.01f)
         {
-            Debug.LogWarning("[Player_Movement] El Player tiene escala " + s +
+           /* Debug.LogWarning("[Player_Movement] El Player tiene escala " + s +
                              ". El tamaño final = medidas de la cápsula × escala. " +
-                             "Recomendado: escala (1,1,1) y cambiar el tamaño con 'Altura Jugador' / 'Radio Jugador'.", this);
+                             "Recomendado: escala (1,1,1) y cambiar el tamaño con 'Altura Jugador' / 'Radio Jugador'.", this);*/
         }
     }
 
-    // =====================================================================
-    //  MOVIMIENTO
-    // =====================================================================
+  
     void MoverJugador()
     {
         float dt = Time.deltaTime;
         bool enSuelo = controller.isGrounded;
 
-        // --- Input (raw: el suavizado lo hacemos nosotros) ---
+       
         Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         input = Vector2.ClampMagnitude(input, 1f); // las diagonales no son más rápidas
         bool hayInput = input.sqrMagnitude > 0.01f;
@@ -304,15 +251,12 @@ public class Player_Movement : MonoBehaviour
             input.x * velocidadBase * multiplicadorLateral,
             input.y * velocidadBase * (input.y < 0f ? multiplicadorRetroceso : 1f));
 
-        // --- Aceleración / desaceleración ---
         float tasa = hayInput ? aceleracion : desaceleracion;
         if (!enSuelo) tasa *= controlEnAire;
         velocidadLocal = Vector2.MoveTowards(velocidadLocal, objetivo, tasa * dt);
 
-        // --- Gravedad ---
         if (enSuelo)
         {
-            // Aterrizaje: la velocidad vertical todavía guarda la caída antes de resetearla
             if (!estabaEnSuelo && velocidadVertical.y < -velocidadMinimaAterrizaje && Time.timeSinceLevelLoad > 0.5f)
                 ReproducirAterrizaje();
 
@@ -326,19 +270,15 @@ public class Player_Movement : MonoBehaviour
         }
         estabaEnSuelo = enSuelo;
 
-        // --- Un solo Move por frame (isGrounded queda más estable) ---
         Vector3 movimiento = transform.right * velocidadLocal.x + transform.forward * velocidadLocal.y;
         controller.Move((movimiento + velocidadVertical) * dt);
 
-        // --- Pasos y cámara, usando la velocidad REAL (si chocás con una pared no suenan pasos) ---
         Vector3 velReal = controller.velocity;
         velReal.y = 0f;
         ActualizarPasosYCamara(velReal.magnitude, controller.isGrounded, dt);
     }
 
-    // =====================================================================
-    //  PASOS + HEAD BOB
-    // =====================================================================
+   
     void ActualizarPasosYCamara(float velHoriz, bool enSuelo, float dt)
     {
         bool caminando = enSuelo && velHoriz > velocidadMinimaPasos;
@@ -362,7 +302,6 @@ public class Player_Movement : MonoBehaviour
         if (modoPasos == ModoPasos.LoopContinuo)
             ActualizarLoopPasos(caminando, factorCorrer);
 
-        // Head bob sincronizado con los pasos: la cabeza baja justo cuando el pie toca el suelo
         if (usarHeadBob && camaraJugador != null)
         {
             intensidadBob = Mathf.MoveTowards(intensidadBob, caminando ? 1f : 0f, dt * 5f);
@@ -370,8 +309,8 @@ public class Player_Movement : MonoBehaviour
             float fase = pasosRecorridos * Mathf.PI * 2f;
 
             Vector3 offset = new Vector3(
-                Mathf.Sin(fase * 0.5f) * amplitudBobLateral * mult,   // balanceo de lado a lado (1 ciclo cada 2 pasos)
-                -Mathf.Cos(fase) * amplitudBobVertical * mult,        // sube y baja (1 ciclo por paso)
+                Mathf.Sin(fase * 0.5f) * amplitudBobLateral * mult,   // balanceo de lado a lado 
+                -Mathf.Cos(fase) * amplitudBobVertical * mult,        // sube y baja 
                 0f);
 
             camaraJugador.localPosition = camaraPosBase + offset;
@@ -398,7 +337,6 @@ public class Player_Movement : MonoBehaviour
     {
         if (sonidoAterrizaje == null) return;
 
-        // Independiente del AudioSource de pasos (que puede estar en fundido o con otro pitch)
         AudioSource.PlayClipAtPoint(sonidoAterrizaje, transform.position, volumenAterrizaje);
     }
 
@@ -436,14 +374,11 @@ public class Player_Movement : MonoBehaviour
         }
     }
 
-    // =====================================================================
-    //  REINICIO (sin cambios de lógica)
-    // =====================================================================
+    
     void HandleReinicio()
     {
 
-        // Si tenés permiso de entrevista y todavía no la completaste,
-        // dejamos que NPC_Entrevistado use la R.
+      
         var camara = Manager_Camara.Instance;
         /* if (camara != null && camara.permisoObtenido && !camara.entrevistaCompletada)
          {
@@ -456,7 +391,7 @@ public class Player_Movement : MonoBehaviour
              return;
          }*/
 
-        // 3. Input reinicio
+       
         if (permitirCtrlRInstantaneo && Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(teclaReiniciar))
         {
             ReiniciarJuego();
@@ -492,7 +427,7 @@ public class Player_Movement : MonoBehaviour
             mostrandoCuenta = false;
         }
 
-        // feedback opcional en consola cada 0.4s
+        // feedback en consola cada 0.4s
         if (mostrandoCuenta && Time.frameCount % 24 == 0)
         {
             float restante = Mathf.Max(0f, tiempoMantener - holdTimer);
@@ -504,7 +439,6 @@ public class Player_Movement : MonoBehaviour
     {
         Debug.LogWarning("[Player_Movement] REINICIANDO PARTIDA...");
 
-        // 1. Resetear ScriptableObjects persistentes
         var progress = FindObjectOfType<Manager_Interaccion>()?.playerProgress;
         if (progress != null) progress.Resetear();
 
@@ -515,11 +449,9 @@ public class Player_Movement : MonoBehaviour
         var cam = Manager_Camara.Instance;
         if (cam != null) cam.Resetear();
 
-        // 2. Resetear NPCs completados (por reflexión, porque 'completado' es private)
         var npcs = FindObjectsOfType<Interaccion_NPC>();
         foreach (var npc in npcs)
         {
-            // invocar MarcarCompletado(false) no existe, así que usamos reflexión para limpiar el flag
             var f = typeof(Interaccion_NPC).GetField("completado", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             if (f != null) f.SetValue(npc, false);
             npc.ActualizarIndicador();
@@ -532,7 +464,6 @@ public class Player_Movement : MonoBehaviour
         SceneManager.LoadScene(escena.buildIndex);
     }
 
-    // Acceso rápido desde UI de debug
     [ContextMenu("Reiniciar ahora")]
     void ReiniciarDesdeInspector() => ReiniciarJuego();
 

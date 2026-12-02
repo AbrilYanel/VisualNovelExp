@@ -47,6 +47,8 @@ public class Manager_EscrituraInversa : MonoBehaviour
     int pistasUsadas = 0;
     bool esperando;
 
+    public Manager_Journal managerJournal;
+
     [System.Serializable]
     public class ItemEscritura
     {
@@ -190,7 +192,11 @@ public class Manager_EscrituraInversa : MonoBehaviour
             textoFeedback.text = ok ? "Correcto!" : $"Era: {actual.romaji}  ({actual.kanaCorrecto})";
         }
 
-        if (ok) aciertos++;
+        if (ok)
+        {
+            aciertos++;
+            if (managerJournal) managerJournal.RegistrarLetra(actual.kanaCorrecto, actual.romaji);
+        }
         indice++;
         esperando = true;
         Invoke(nameof(Siguiente), ok ? 0.9f : 1.4f);

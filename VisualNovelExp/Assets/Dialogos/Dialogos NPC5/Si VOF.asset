@@ -27,25 +27,30 @@ MonoBehaviour:
   tipoMinijuego: 6
   vocabulario:
   - hiragana: "\u3042"
-    romaji: 
-    traduccion: a
+    romaji: a
+    traduccion: 
     idFuente: a
+    categoria: 1
   - hiragana: "\u3048"
-    romaji: 
-    traduccion: e
+    romaji: e
+    traduccion: 
     idFuente: e
+    categoria: 1
   - hiragana: "\u3044"
-    romaji: 
-    traduccion: i
+    romaji: i
+    traduccion: 
     idFuente: i
+    categoria: 1
   - hiragana: "\u304A"
-    romaji: 
-    traduccion: o
+    romaji: o
+    traduccion: 
     idFuente: o
+    categoria: 1
   - hiragana: "\u3046"
-    romaji: 
-    traduccion: u
+    romaji: u
+    traduccion: 
     idFuente: u
+    categoria: 1
   reintentarMinijuego: 0
   daCamara: 0
   entregaEntrevista: 0

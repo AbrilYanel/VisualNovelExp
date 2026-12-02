@@ -10,14 +10,14 @@ public class Manager_Minijuego2 : MonoBehaviour
     public Manager_Interaccion interaccionManager;
     public Manager_Journal managerJournal;
 
-    [Header("Data - inyectable Paso 4")]
+    [Header("Data")]
     public List<PreguntaData> preguntas;
 
     [Header("Progresión Kanas")]
     public KanaInventario kanaInventario;
 
-    [Header("UI Común (siempre visible en Minijuego2)")]
-    public GameObject minijuego2Panel; // panel raíz completo
+    [Header("UI")]
+    public GameObject minijuego2Panel; 
     public TextMeshProUGUI textoInstruccion;
     public TextMeshProUGUI textoFeedback;
     public TextMeshProUGUI textoProgreso;
@@ -26,20 +26,20 @@ public class Manager_Minijuego2 : MonoBehaviour
     public TextMeshProUGUI textoBotonSiguiente;
 
    
-    [Header("UI FillBlank – PANEL INDEPENDIENTE")]
+    [Header("UI FillBlank")]
     public GameObject panelFillBlankRoot; 
     public TextMeshProUGUI textoOracion;
     public Transform contenedorOpciones;
     public GameObject botonOpcionPrefab;
 
     
-    [Header("UI WordOrder – PANEL INDEPENDIENTE")]
+    [Header("UI WordOrder")]
     public GameObject panelWordOrderRoot; 
     public TextMeshProUGUI textoEspanol;
-    public Transform contenedorBloques;   // layout horizontal abajo
-    public Transform contenedorSlots;     // layout horizontal arriba
-    public GameObject bloquePrefab;       // debe tener BloquePalabra + Image + TMP
-    public GameObject slotPrefab;         // debe tener SlotPalabra + Image
+    public Transform contenedorBloques;   
+    public Transform contenedorSlots;     
+    public GameObject bloquePrefab;      
+    public GameObject slotPrefab;         
 
     [Header("Colores")]
     public Color colorCorrecto = new Color(0.2f, 0.8f, 0.2f);
@@ -70,12 +70,11 @@ public class Manager_Minijuego2 : MonoBehaviour
 
         if (preguntas == null || preguntas.Count == 0)
         {
-            Debug.LogError("[Minijuego2] No hay preguntas. ¿Olvidaste SetPreguntas() en Manager_Interaccion?", this);
+            Debug.LogError("[Minijuego2] No hay preguntas en Manager_Interaccion?", this);
             interaccionManager?.OnMinigameFinished(false);
             return;
         }
 
-        // asegurar panel raíz encendido
         if (minijuego2Panel != null) minijuego2Panel.SetActive(true);
 
         indiceActual = 0;
@@ -92,8 +91,8 @@ public class Manager_Minijuego2 : MonoBehaviour
     {
         bool ok = true;
         if (minijuego2Panel == null) { Debug.LogError("[Minijuego2] minijuego2Panel NULL", this); ok = false; }
-        if (panelFillBlankRoot == null) Debug.LogWarning("[Minijuego2] panelFillBlankRoot NULL – FillBlank no funcionará", this);
-        if (panelWordOrderRoot == null) Debug.LogError("[Minijuego2] panelWordOrderRoot NULL – ¡WordOrder NO se verá! Asignalo en el Inspector.", this);
+        if (panelFillBlankRoot == null) Debug.LogWarning("[Minijuego2] panelFillBlankRoot NULL. FillBlank no funcionará", this);
+        if (panelWordOrderRoot == null) Debug.LogError("[Minijuego2] panelWordOrderRoot NULL. WordOrder NO se verá. ", this);
         if (textoInstruccion == null) Debug.LogWarning("[Minijuego2] textoInstruccion NULL");
         if (botonConfirmar == null) Debug.LogError("[Minijuego2] botonConfirmar NULL");
         return ok;
@@ -102,7 +101,7 @@ public class Manager_Minijuego2 : MonoBehaviour
     bool ValidarWordOrderRefs()
     {
         bool ok = true;
-        if (panelWordOrderRoot == null) { Debug.LogError("[WordOrder] panelWordOrderRoot es NULL – asignalo en Inspector", this); ok = false; }
+        if (panelWordOrderRoot == null) { Debug.LogError("[WordOrder] panelWordOrderRoot es NULL. asignalo en Inspector", this); ok = false; }
         if (textoEspanol == null) { Debug.LogError("[WordOrder] textoEspanol NULL", this); ok = false; }
         if (contenedorBloques == null) { Debug.LogError("[WordOrder] contenedorBloques NULL", this); ok = false; }
         if (contenedorSlots == null) { Debug.LogError("[WordOrder] contenedorSlots NULL", this); ok = false; }
@@ -116,7 +115,7 @@ public class Manager_Minijuego2 : MonoBehaviour
     {
         Debug.Log($"[Minijuego2] MostrarPregunta {indiceActual + 1}/{preguntas.Count} tipo={pregunta.tipo}", this);
 
-        // reset UI común
+        // reset UI 
         if (textoFeedback) { textoFeedback.text = ""; textoFeedback.color = colorNeutro; }
         opcionSeleccionada = -1;
         esperandoSiguiente = false;
@@ -125,7 +124,6 @@ public class Manager_Minijuego2 : MonoBehaviour
         if (textoProgreso) textoProgreso.text = $"{indiceActual + 1} / {preguntas.Count}";
         if (textoInstruccion) textoInstruccion.text = pregunta.instruccion;
 
-        // apagar AMBOS paneles primero (evita solapamiento)
         if (panelFillBlankRoot) panelFillBlankRoot.SetActive(false);
         if (panelWordOrderRoot) panelWordOrderRoot.SetActive(false);
 
@@ -289,10 +287,10 @@ public class Manager_Minijuego2 : MonoBehaviour
         if (bloqueada && textoFeedback)
         {
             textoFeedback.color = colorIncorrecto;
-            textoFeedback.text = "Kana bloqueado – compralo en la tienda";
+            textoFeedback.text = "Kana bloqueado, compralo en la tienda";
         }
 
-        Debug.Log("[WordOrder] UI activada OK – bloques: " + contenedorBloques.childCount + " slots: " + contenedorSlots.childCount, panelWordOrderRoot);
+        Debug.Log("[WordOrder] UI activada. bloques: " + contenedorBloques.childCount + " slots: " + contenedorSlots.childCount, panelWordOrderRoot);
     }
 
     void FallarPorConfig()

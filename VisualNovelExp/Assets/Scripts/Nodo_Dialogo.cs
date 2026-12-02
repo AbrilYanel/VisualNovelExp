@@ -9,7 +9,7 @@ public class Nodo_Dialogo : ScriptableObject
     [Header("Retratos")]
     [Tooltip("Opcional: reemplaza el retrato del NPC solo en este nodo (para expresiones)")]
     public Sprite retratoNPC;
-    [Tooltip("Marcado: habla el jugador (se atenúa el NPC)")]
+    [Tooltip("Marcado: habla el jugador")]
     public bool hablaJugador;
     [TextArea] public string sentence;
 
@@ -25,20 +25,18 @@ public class Nodo_Dialogo : ScriptableObject
 
     public enum TipoMinijuego
     {
-        // Legacy – mantenidos para no romper nodos viejos
-        Minijuego1,   // = Emparejar
-        Minijuego2,   // = FillBlank / WordOrder
-
-        // Nuevos – Paso 5
-        VerdaderoFalso,   // NPC1 – fila a
-        Memorama,         // NPC2 – fila ka
-        Emparejar,        // NPC3 – fila sa
-        FillBlank,        // NPC4 – fila ta
-        KanaRush,         // NPC5 – fila na
-        EscrituraInversa, // NPC6 – fila ha
-        WordOrder,        // NPC7 – fila ma
-        QuizCortesia,     // NPC8 – fila ya
-        Entrevista        // NPC9 – fila ra
+      
+        Minijuego1,   //  Emparejar
+        Minijuego2,   //  FillBlank / WordOrder
+        VerdaderoFalso,   // NPC1 
+        Memorama,         // NPC2 
+        Emparejar,        // NPC3 
+        FillBlank,        // NPC4 
+        KanaRush,         // NPC5
+        EscrituraInversa, // NPC6 
+        WordOrder,        // NPC7 
+        QuizCortesia,     // NPC8 
+        Entrevista        // NPC9
     }
     public TipoMinijuego tipoMinijuego;
 

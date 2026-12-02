@@ -28,17 +28,15 @@ public class Manager_Minijuego : MonoBehaviour
     public TextMeshProUGUI textoFeedback;
     public Button botonConfirmar;
 
-    // --- PASO 3: vidas / intentos ---
-    [Header("Paso 3 - Vidas")]
+    [Header("Vidas")]
     public int erroresMaximos = 3;
-    public Transform contenedorVidas;       // Panel horizontal donde van los corazones
-    public Sprite spriteCorazonLleno;        // ❤
-    public Sprite spriteCorazonVacio;        // ♡ (corazón perdido)
+    public Transform contenedorVidas;       
+    public Sprite spriteCorazonLleno;       
+    public Sprite spriteCorazonVacio;       
     private int erroresActuales = 0;
 
-    // --- PASO 5: bloqueo por kanas ---
     [Header("Progresión Kanas")]
-    public KanaInventario kanaInventario; // arrastrar asset
+    public KanaInventario kanaInventario; 
 
     private MatchItem itemSeleccionado = null;
     private int parejasCorrectas = 0;
@@ -75,7 +73,6 @@ public class Manager_Minijuego : MonoBehaviour
         List<ParejaDatos> mezcladasDer = new List<ParejaDatos>(parejas);
         Shuffle(mezcladasDer);
 
-        // Izquierda - imágenes
         foreach (var pareja in mezcladasIzq)
         {
             GameObject obj = Instantiate(itemImagenPrefab, columnaImagenes);
@@ -89,7 +86,6 @@ public class Manager_Minijuego : MonoBehaviour
             AddClick(obj, item);
         }
 
-        // Derecha - palabras (con bloqueo 🔒)
         foreach (var pareja in mezcladasDer)
         {
             GameObject obj = Instantiate(itemPalabraPrefab, columnaPalabras);
@@ -204,7 +200,6 @@ public class Manager_Minijuego : MonoBehaviour
     {
         if (contenedorVidas == null) return;
 
-        // Limpiar corazones anteriores
         foreach (Transform t in contenedorVidas)
             Destroy(t.gameObject);
 
@@ -217,7 +212,6 @@ public class Manager_Minijuego : MonoBehaviour
             img.sprite = (i < erroresMaximos - erroresActuales) ? spriteCorazonLleno : spriteCorazonVacio;
             img.preserveAspect = true;
 
-            // Tamaño default por si no hay LayoutElement
             RectTransform rt = corazon.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(40f, 40f);
         }
@@ -233,7 +227,6 @@ public class Manager_Minijuego : MonoBehaviour
         bool exito = parejasCorrectas >= parejas.Count;
         if (exito)
         {
-            // registrar en journal
             var journal = FindObjectOfType<Manager_Journal>();
             if (journal != null)
             {

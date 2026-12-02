@@ -4,16 +4,16 @@ using UnityEngine;
 [System.Serializable]
 public class KanaCaracter
 {
-    public string kana;   // ej. "あ"
-    public string romaji; // ej. "a"
+    public string kana;   
+    public string romaji; 
 }
 
 [CreateAssetMenu(fileName = "KanaData", menuName = "Kanas/KanaData")]
 public class KanaData : ScriptableObject
 {
     [Header("Identificación")]
-    public string id;          // ej. "fila_a", "fila_ka", ... único por fila
-    public string nombreFila;  // ej. "Fila A (あいうえお)" - se muestra en la tienda
+    public string id;          
+    public string nombreFila; 
 
     [Header("Contenido")]
     public List<KanaCaracter> caracteres;

@@ -18,7 +18,7 @@ MonoBehaviour:
   sentence: "Qu\xE9 l\xEDo... faltan todos los precios..."
   hasChoices: 1
   option1Text: Te ayudo?
-  option2Text: No tengo tiempo para esto
+  option2Text: No puedo
   option1Next: {fileID: 11400000, guid: 5457e2dddaaed5e43a0e13a33c30aaa8, type: 2}
   option2Next: {fileID: 11400000, guid: eb78132a1f8fedd4ba2cf0f8cda18b51, type: 2}
   startsMinigame: 0

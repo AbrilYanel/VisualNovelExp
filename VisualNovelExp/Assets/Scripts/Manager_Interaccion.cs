@@ -103,11 +103,11 @@ public class Manager_Interaccion : MonoBehaviour
     public Nodo_Dialogo nodoEntregaMala;
 
     // --- NUEVO: aborto ---
-    [Header("Aborto Minijuego")]
+    [Header("Cerrar Minijuego")]
     [Tooltip("Permite salir con ESC de cualquier minijuego")]
     public bool permitirAbortoConEsc = true;
     [Tooltip("Texto opcional que se muestra en los minijuegos: 'ESC para salir'")]
-    public TextMeshProUGUI textoAyudaSalir; // puedes arrastrar un TMP en cada UI de minijuego, o dejarlo null
+    public TextMeshProUGUI textoAyudaSalir; 
     public KeyCode teclaAborto = KeyCode.Escape;
 
     // control interno
@@ -119,8 +119,8 @@ public class Manager_Interaccion : MonoBehaviour
     [Header("Retratos en el diálogo")]
     public RectTransform ladoIzquierdo;
     public RectTransform ladoDerecho;
-    public Image retratoNPC;               // Image del NPC dentro del panel de diálogo
-    public RectTransform retratoJugador;   // objeto con CharacterLookRenderer + Retrato_Personaje + CanvasGroup
+    public Image retratoNPC;               
+    public RectTransform retratoJugador;   
     [Range(0f, 1f)] public float opacidadQuienEscucha = 0.55f;
     [Tooltip("Marco_Retrato del HUD: se oculta mientras hay un diálogo abierto")]
     public GameObject retratoHUD;
@@ -143,26 +143,25 @@ public class Manager_Interaccion : MonoBehaviour
         if (kanaRushUI) kanaRushUI.SetActive(false);
         if (escrituraUI) escrituraUI.SetActive(false);
         if (quizCortesiaUI) quizCortesiaUI.SetActive(false);
-        minijuegoActivo = 0; // <--- importante: resetea flag
+        minijuegoActivo = 0; 
     }
 
-    // ---------- UPDATE con ABORTO ----------
+   
     void Update()
     {
-        // --- ABORTO MINIJUEGO con ESC ---
+      
         if (permitirAbortoConEsc && minijuegoActivo != 0)
         {
-            // No interceptar ESC si el jugador está escribiendo en un InputField (Escritura Inversa)
-            // TMP_InputField captura ESC para salir del campo, lo dejamos pasar primero
+         
             bool inputFieldActivo = EventSystem.current != null &&
                 EventSystem.current.currentSelectedGameObject != null &&
                 EventSystem.current.currentSelectedGameObject.GetComponent<TMPro.TMP_InputField>() != null;
 
-            // Si hay InputField activo, requiere Ctrl+ESC para abortar, para no chocar con “salir del input”
+          
             bool abortar = false;
             if (inputFieldActivo)
             {
-                // Ctrl+ESC fuerza salida aunque estés escribiendo
+              
                 if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(teclaAborto))
                     abortar = true;
             }
@@ -179,7 +178,7 @@ public class Manager_Interaccion : MonoBehaviour
             }
         }
 
-        // diálogo typewriter click-to-skip
+       
         if (isTyping && Input.GetMouseButtonDown(0))
         {
             StopAllCoroutines();
@@ -196,10 +195,7 @@ public class Manager_Interaccion : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Cierra el minijuego actual sin marcar éxito ni fallo.
-    /// El NPC queda NO completado, el jugador puede ir a la tienda y volver.
-    /// </summary>
+  
     public void AbandonarMinijuego()
     {
         Debug.LogWarning($"[Interaccion] Abortando minijuego {minijuegoActivo} por ESC – volviendo al mundo");
@@ -213,29 +209,20 @@ public class Manager_Interaccion : MonoBehaviour
         if (managerQuiz) managerQuiz.Detener();
         StopAllCoroutines();
 
-        // cerrar UIs
+      
         CerrarTodasUIs();
 
-        // limpiar estados
+      
         minijuegoActivoParaReintento = 0;
-        // minijuegoActivo ya se pone a 0 en CerrarTodasUIs()
+     
 
-        // feedback opcional
+      
         if (textoAyudaSalir != null)
             StartCoroutine(FlashTexto($"{textoAyudaSalir.text}", 0.3f));
 
-        // Volver al juego – SIN marcar NPC como completado, SIN monedas
-        // Opción A: volver directo al mundo
+     
         EndDialogue();
 
-        // Opción B: si preferís ir al nodo Fail para mostrar “¿Reintentar?”,
-        // comentá EndDialogue() arriba y descomentá esto:
-        /*
-        minijuegoActivoParaReintento = minijuegoActivo;
-        Nodo_Dialogo nodoFail = null;
-        switch (lastMinigame) { ... } // usa el último minijuegoActivo guardado antes del reset
-        if (nodoFail != null) StartDialogue(nodoFail); else EndDialogue();
-        */
     }
 
     IEnumerator FlashTexto(string msg, float t)
@@ -248,7 +235,6 @@ public class Manager_Interaccion : MonoBehaviour
         return minijuegoActivo != 0;
     }
 
-    // ---------- diálogo base ----------
     public void StartDialogue(Nodo_Dialogo node)
     {
         BloquearJugador();
@@ -339,7 +325,6 @@ public class Manager_Interaccion : MonoBehaviour
         }
     }
 
-    // ---------- Necesidades -> rendimiento ----------
     float baseTiempoKana = -1f;
     float multMonedasPartida = 1f;  // se guarda al empezar cada minijuego
     int baseErroresMemorama = -1, baseErroresEmparejar = -1;
@@ -351,14 +336,12 @@ public class Manager_Interaccion : MonoBehaviour
         if (nec == null) return;
         multMonedasPartida = nec.MultiplicadorMonedas;
 
-        // Hambre: tiempo de Kana Rush
         if (managerKanaRush)
         {
             if (baseTiempoKana < 0f) baseTiempoKana = managerKanaRush.tiempoPorPregunta;
             managerKanaRush.tiempoPorPregunta = baseTiempoKana * Mathf.Lerp(0.7f, 1f, nec.hambre / 100f);
         }
 
-        // Energía: errores permitidos
         int ajuste = nec.energia >= 75f ? 1 : (nec.energia < 50f ? -1 : 0);
         if (managerMemorama)
         {
@@ -372,7 +355,6 @@ public class Manager_Interaccion : MonoBehaviour
         }
     }
 
-    // Solo arma el texto de los efectos, para mostrarlo en la ficha
     string TextoEfectosNecesidades()
     {
         var nec = Manager_Necesidades.I;
@@ -385,7 +367,6 @@ public class Manager_Interaccion : MonoBehaviour
         else if (nec.diversion <= 0f) efectos.Add("Aburrido: ganarás la mitad de monedas.");
         return string.Join("\n", efectos);
     }
-    // ---------- MINIJUEGOS ----------
 
     void StartMinigame()
     {
@@ -523,7 +504,6 @@ public class Manager_Interaccion : MonoBehaviour
         }
         else
         {
-            // Consuelo solo la primera vez que se pierde con cada NPC (y nunca en el trabajo)
             string clave = "consuelo_" + (npcActual != null ? npcActual.name : juegoTerminado.ToString());
             if (playerProgress != null && !esTrabajo && Partida.vistos.Add(clave))
             {
@@ -660,7 +640,6 @@ public class Manager_Interaccion : MonoBehaviour
 
     public void SetNPCActual(Interaccion_NPC npc) { npcActual = npc; }
 
-    // Botón UI opcional "Salir"
     public void BotonSalirMinijuego() { AbandonarMinijuego(); }
     public void SalirDelDialogo() { EndDialogue(); }
 }

@@ -130,12 +130,11 @@ MonoBehaviour:
   soloCorrerAdelante: 1
   aceleracion: 10
   desaceleracion: 14
-  controlEnAire: 0.4
   gravedad: -9.81
   gravityMultiplier: 2
   fuerzaPegadoSuelo: 2
   velocidadTerminal: 30
-  controlarMedidasDesdeScript: 1
+  controlarMedidas: 1
   alturaJugador: 6.5
   radioJugador: 0.42
   alturaEscalon: 0.3
@@ -152,20 +151,7 @@ MonoBehaviour:
   audioPasos: {fileID: 0}
   sonidosPasos:
   - {fileID: 8300000, guid: 45f476d3f3b69be46b49397c28d434ce, type: 3}
-  sonidoAterrizaje: {fileID: 0}
   loopCaminata: {fileID: 0}
-  fundidoSalida: 0.15
-  fundidoEntrada: 0.08
-  pitchLoopCorrer: 1.3
-  volumenCaminar: 0.5
-  volumenCorrer: 0.8
-  volumenAterrizaje: 0.8
-  pitchMinimo: 0.92
-  pitchMaximo: 1.08
-  longitudPasoCaminar: 0.9
-  longitudPasoCorrer: 0.67
-  velocidadMinimaPasos: 0.3
-  velocidadMinimaAterrizaje: 4
   teclaReiniciar: 114
   requiereMantener: 1
   tiempoMantener: 1.2

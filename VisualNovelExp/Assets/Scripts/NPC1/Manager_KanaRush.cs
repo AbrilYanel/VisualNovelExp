@@ -34,6 +34,8 @@ public class Manager_KanaRush : MonoBehaviour
     bool rondaActiva = false;
     KanaPregunta preguntaActual;
 
+    public Manager_Journal managerJournal;
+
     [System.Serializable]
     public class KanaPregunta
     {
@@ -155,8 +157,11 @@ public class Manager_KanaRush : MonoBehaviour
         StopAllCoroutines();
 
         bool correcto = elegido != null && elegido == preguntaActual.romajiCorrecto;
-        if (correcto) aciertos++;
-
+        if (correcto)
+        {
+            aciertos++;
+            if (managerJournal) managerJournal.RegistrarLetra(preguntaActual.kana, preguntaActual.romajiCorrecto);
+        }
         if (textoFeedback)
         {
             textoFeedback.color = correcto ? new Color(0.2f, 0.8f, 0.2f) : new Color(0.9f, 0.2f, 0.2f);

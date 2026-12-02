@@ -27,12 +27,12 @@ public class Manager_QuizCortesia : MonoBehaviour
     [System.Serializable]
     public class PreguntaCortesia
     {
-        [TextArea] public string situacion; // "Entrás a una tienda en Japón..."
-        public string pregunta; // "¿Qué decís al entrar?"
-        public string[] opciones; // {"Irasshaimase","Konnichiwa","Sayonara","Arigato"}
+        [TextArea] public string situacion; 
+        public string pregunta; 
+        public string[] opciones; 
         public int indiceCorrecta;
         [TextArea] public string explicacion;
-        public string idFilaKana = "fila_ya"; // opcional para bloqueo
+        public string idFilaKana = "fila_ya"; 
     }
 
     public void SetPreguntas(List<PreguntaCortesia> lista)
@@ -87,7 +87,8 @@ public class Manager_QuizCortesia : MonoBehaviour
         esperando = true;
 
         bool ok = elegido == p.indiceCorrecta;
-        if (ok) correctas++;
+        if (ok) { correctas++; Sonidos_Minijuego.Correcto(); }
+        else Sonidos_Minijuego.Incorrecto();
 
         // pintar botones
         int idx = 0;

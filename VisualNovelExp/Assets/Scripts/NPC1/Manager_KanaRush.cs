@@ -39,15 +39,15 @@ public class Manager_KanaRush : MonoBehaviour
     [System.Serializable]
     public class KanaPregunta
     {
-        public string kana; // な
-        public string romajiCorrecto; // na
+        public string kana; 
+        public string romajiCorrecto; 
         public string idFilaKana = "fila_na";
-        public string[] distractores; // ni, nu, ne
+        public string[] distractores; 
     }
 
     public void Iniciar()
     {
-        // si no hay banco manual, autogenerar desde filas desbloqueadas
+      
         if ((bancoPreguntas == null || bancoPreguntas.Count == 0) && filasPermitidas != null)
         {
             bancoPreguntas = new List<KanaPregunta>();
@@ -147,6 +147,7 @@ public class Manager_KanaRush : MonoBehaviour
         {
             // tiempo agotado = fallo
             Responder(null);
+            Sonidos_Minijuego.Incorrecto();
         }
     }
 
@@ -159,8 +160,13 @@ public class Manager_KanaRush : MonoBehaviour
         bool correcto = elegido != null && elegido == preguntaActual.romajiCorrecto;
         if (correcto)
         {
+            Sonidos_Minijuego.Correcto();
             aciertos++;
             if (managerJournal) managerJournal.RegistrarLetra(preguntaActual.kana, preguntaActual.romajiCorrecto);
+        }
+        else
+        {
+            Sonidos_Minijuego.Incorrecto();
         }
         if (textoFeedback)
         {

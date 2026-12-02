@@ -34,6 +34,7 @@ public class Manager_Journal : MonoBehaviour
     public float tiempoEntreToggles = 0.3f;
     private float proximoToggle;
     private Coroutine corrutinaCierre;
+    public GameObject icono;
 
     // Úsalo en los scripts del jugador para ignorar WASD, E, etc. mientras se escribe
     public bool EscribiendoEnBuscador => campoBusqueda != null && campoBusqueda.isFocused;
@@ -66,6 +67,7 @@ public class Manager_Journal : MonoBehaviour
         EventosJuego.Emitir("journal");
         estaAbierto = true;
         journalPanel.SetActive(true);
+        icono.SetActive(false);
         if (animator)
         {
             animator.ResetTrigger("Close");
@@ -85,7 +87,9 @@ public class Manager_Journal : MonoBehaviour
     public void CerrarJournal()
     {
         estaAbierto = false;
-        if (campoBusqueda) campoBusqueda.DeactivateInputField();   
+        if (campoBusqueda) campoBusqueda.DeactivateInputField();
+        icono.SetActive(true);
+
 
         if (animator)
         {

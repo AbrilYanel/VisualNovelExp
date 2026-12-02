@@ -163,7 +163,7 @@ public class Manager_Minijuego : MonoBehaviour
             parejasCorrectas++;
             textoFeedback.text = "¡Bien! " + itemImagen.id.ToUpper();
             textoFeedback.color = Color.green;
-
+            Sonidos_Minijuego.Correcto();
 
 
             if (parejasCorrectas >= parejas.Count)
@@ -183,6 +183,7 @@ public class Manager_Minijuego : MonoBehaviour
             ActualizarVidasUI();
             textoFeedback.text = "Incorrecto...";
             textoFeedback.color = Color.red;
+            Sonidos_Minijuego.Incorrecto();
 
             if (erroresActuales >= erroresMaximos)
             {

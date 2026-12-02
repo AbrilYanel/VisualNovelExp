@@ -11,11 +11,9 @@ public class Manager_EscrituraInversa : MonoBehaviour
     public KanaInventario kanaInventario;
 
     [Header("UI")]
-    [Tooltip("IMPORTANTE: aunque el campo se llama textoRomaji por compatibilidad, ahora muestra el HIRAGANA")]
-    public TextMeshProUGUI textoRomaji; // REUTILIZADO: ahora muestra el kana grande (ひらがな)
+    public TextMeshProUGUI textoRomaji; 
 
-    [Tooltip("Input donde el jugador escribe – ahora espera ROMAJI")]
-    public TMP_InputField inputKana; // REUTILIZADO: ahora se escribe romaji aquí
+    public TMP_InputField inputKana; 
 
     public TextMeshProUGUI textoPista;
     public TextMeshProUGUI textoProgreso;
@@ -23,21 +21,20 @@ public class Manager_EscrituraInversa : MonoBehaviour
     public Button botonConfirmar;
     public Button botonPista;
 
-    [Header("UI extra opcional")]
-    public TextMeshProUGUI textoSubtitulo; // ej: "Escribí el romaji"
-    public TextMeshProUGUI textoPlaceholderInput; // para cambiar placeholder del InputField en runtime
+    [Header("UI opcional")]
+    public TextMeshProUGUI textoSubtitulo; 
+    public TextMeshProUGUI textoPlaceholderInput; 
 
     [Header("Datos")]
     public List<ItemEscritura> items;
 
-    public List<KanaData> filasPermitidas; // ej: fila_ha
+    public List<KanaData> filasPermitidas;
 
     [Header("Reglas")]
     public int rondas = 8;
     public int aciertosNecesarios = 5;
 
     [FormerlySerializedAs("aceptarRomajiComoFallback")]
-    [Tooltip("Si el jugador pega el hiragana igual se acepta – útil si tienen IME")]
     public bool aceptarKanaComoFallback = true;
 
     int indice = 0;
@@ -121,14 +118,13 @@ public class Manager_EscrituraInversa : MonoBehaviour
         }
         actual = mazo[indice];
 
-        // >>> CAMBIO CLAVE: mostrar HIRAGANA grande <<<
         if (textoRomaji)
         {
-            textoRomaji.text = actual.kanaCorrecto; // ej: "は"
-            textoRomaji.fontSize = 96; // grande, ajustá en inspector si querés
+            textoRomaji.text = actual.kanaCorrecto;
+            textoRomaji.fontSize = 96; 
         }
 
-        // subtítulo ayuda
+       
         if (textoSubtitulo) textoSubtitulo.text = "Escribi el romaji y presiona Enter";
 
         if (textoProgreso) textoProgreso.text = $"{indice + 1} / {Mathf.Min(rondas, mazo.Count)}   ✓ {aciertos}";
@@ -138,7 +134,7 @@ public class Manager_EscrituraInversa : MonoBehaviour
         if (inputKana)
         {
             inputKana.text = "";
-            // cambiar placeholder a "ha / hi / fu..."
+            
             var ph = inputKana.placeholder as TextMeshProUGUI;
             if (ph) ph.text = "escribí en romaji...";
             if (textoPlaceholderInput) textoPlaceholderInput.text = "romaji...";
@@ -152,11 +148,11 @@ public class Manager_EscrituraInversa : MonoBehaviour
         pistasUsadas++;
         if (textoPista)
         {
-            // Pista progresiva: 1ª vez primera letra, 2ª vez 2 letras, etc.
+           
             string rom = actual.romaji;
             string pistaMostrar = pistasUsadas == 1 ? $"{rom[0]}___" :
                                   pistasUsadas == 2 && rom.Length > 1 ? $"{rom.Substring(0, Mathf.Min(2, rom.Length))}___" :
-                                  rom; // tercera pista revela todo
+                                  rom; 
             textoPista.text = $"💡 {pistaMostrar}  ·  {actual.idFilaKana}";
         }
     }
@@ -165,7 +161,7 @@ public class Manager_EscrituraInversa : MonoBehaviour
     {
         if (actual == null || esperando) return;
         string respuesta = inputKana ? inputKana.text.Trim().ToLower() : "";
-        // normalizar: quitar espacios, pasar a minúsculas
+       
         respuesta = respuesta.Replace(" ", "").Replace("-", "");
 
         if (string.IsNullOrEmpty(respuesta))
@@ -175,14 +171,12 @@ public class Manager_EscrituraInversa : MonoBehaviour
             return;
         }
 
-        // >>> CAMBIO CLAVE: ahora la respuesta correcta es ROMAJI <<<
+        
         bool ok = respuesta == actual.romaji.ToLower();
 
-        // fallback: si escribe el kana y tiene IME, también aceptamos
         if (!ok && aceptarKanaComoFallback)
             ok = respuesta == actual.kanaCorrecto;
 
-        // aceptar variantes comunes: hu = fu, si = shi, chi = ti, etc.
         if (!ok)
             ok = EsVarianteAceptable(respuesta, actual.romaji.ToLower());
 
@@ -194,15 +188,19 @@ public class Manager_EscrituraInversa : MonoBehaviour
 
         if (ok)
         {
+            Sonidos_Minijuego.Correcto();
             aciertos++;
             if (managerJournal) managerJournal.RegistrarLetra(actual.kanaCorrecto, actual.romaji);
+        }
+        else
+        {
+            Sonidos_Minijuego.Incorrecto();
         }
         indice++;
         esperando = true;
         Invoke(nameof(Siguiente), ok ? 0.9f : 1.4f);
     }
 
-    // acepta variantes de romanización hepburn / kunrei
     bool EsVarianteAceptable(string input, string correcto)
     {
         var mapa = new Dictionary<string, string[]>

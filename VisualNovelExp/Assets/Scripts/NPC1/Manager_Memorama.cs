@@ -11,14 +11,14 @@ public class Manager_Memorama : MonoBehaviour
     public KanaInventario kanaInventario;
 
     [Header("UI")]
-    public Transform contenedorCartas; // GridLayoutGroup
-    public GameObject cartaPrefab; // necesita componente CartaMemorama
+    public Transform contenedorCartas; 
+    public GameObject cartaPrefab; 
     public TextMeshProUGUI textoFeedback;
     public TextMeshProUGUI textoVidas;
     public TextMeshProUGUI textoProgreso;
 
     [Header("Datos")]
-    public List<ParejaDatos> parejas; // reutiliza ParejaDatos (id, imagen, palabraJaponesa, romaji, idFilaKana)
+    public List<ParejaDatos> parejas; 
 
     [Header("Reglas")]
     public int erroresMaximos = 3;
@@ -41,7 +41,7 @@ public class Manager_Memorama : MonoBehaviour
     public void Iniciar()
     {
         StopAllCoroutines();
-        // limpiar
+       
         foreach (Transform t in contenedorCartas) Destroy(t.gameObject);
         cartasEnMesa.Clear();
         primera = segunda = null;
@@ -49,11 +49,10 @@ public class Manager_Memorama : MonoBehaviour
         aciertos = 0;
         errores = 0;
 
-        // armar mazo: 2 cartas por pareja
         List<ParejaDatos> mazo = new List<ParejaDatos>();
-       foreach (var p in parejas) mazo.Add(p);   // cada entrada es UNA carta
+       foreach (var p in parejas) mazo.Add(p);   
         Shuffle(mazo);
-        totalParejas = parejas.Count / 2;          // dos entradas con el mismo id = una pareja
+        totalParejas = parejas.Count / 2;        
 
         foreach (var dato in mazo)
         {
@@ -103,7 +102,6 @@ public class Manager_Memorama : MonoBehaviour
             restante -= 0.1f;
         }
 
-        // Ocultar con pequeño efecto escalonado (más lindo)
         for (int i = 0; i < cartasEnMesa.Count; i++)
         {
             var c = cartasEnMesa[i];
@@ -112,7 +110,7 @@ public class Manager_Memorama : MonoBehaviour
                 c.Revelar(false);
                 if (c.boton) c.boton.interactable = true;
             }
-            if (i % 4 == 3) yield return new WaitForSeconds(0.04f); // wave effect
+            if (i % 4 == 3) yield return new WaitForSeconds(0.04f); 
         }
 
         if (textoCuentaRegresiva) textoCuentaRegresiva.text = "";
@@ -160,6 +158,7 @@ public class Manager_Memorama : MonoBehaviour
             segunda.MarcarEmparejada();
             aciertos++;
             if (textoFeedback) { textoFeedback.color = Color.green; textoFeedback.text = "Par encontrado!"; }
+            Sonidos_Minijuego.Correcto();
             if (aciertos >= totalParejas)
             {
                 yield return new WaitForSeconds(0.6f);
@@ -174,6 +173,7 @@ public class Manager_Memorama : MonoBehaviour
             if (segunda) segunda.Revelar(false);
             errores++;
             if (textoFeedback) { textoFeedback.color = Color.red; textoFeedback.text = "No coinciden..."; }
+            Sonidos_Minijuego.Incorrecto();
             ActualizarUI();
             if (errores >= erroresMaximos)
             {

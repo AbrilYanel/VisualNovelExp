@@ -315,6 +315,7 @@ public class Manager_Minijuego2 : MonoBehaviour
 
         if (correcto)
         {
+            Sonidos_Minijuego.Correcto();
             respuestasCorrectas++;
             if (textoFeedback) { textoFeedback.color = colorCorrecto; textoFeedback.text = "¡Correcto!"; }
             if (pregunta.palabrasQueEnsena != null && managerJournal != null)
@@ -322,6 +323,7 @@ public class Manager_Minijuego2 : MonoBehaviour
         }
         else
         {
+            Sonidos_Minijuego.Incorrecto();
             if (textoFeedback)
             {
                 textoFeedback.color = colorIncorrecto;

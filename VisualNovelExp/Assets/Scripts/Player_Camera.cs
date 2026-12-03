@@ -13,7 +13,7 @@ public class Player_Camera : MonoBehaviour
 
 
     [Header("Interaccion")]
-    public float interactDistance = 3f;
+    public float interactDistance = 1f;
     
 
     void Start()
@@ -44,16 +44,19 @@ public class Player_Camera : MonoBehaviour
 
     void TryInteract()
     {
+
         if (EstadoUI.Bloqueada) return;
 
         Ray ray = new Ray(transform.position, transform.forward);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, interactDistance))
+        if (Physics.Raycast(ray, out hit, interactDistance, ~0, QueryTriggerInteraction.Ignore))
         {
             var objetivo = hit.collider.GetComponentInParent<IInteractuable>();
             if (objetivo != null) objetivo.Interact();
         }
+
+      
     }
 
 

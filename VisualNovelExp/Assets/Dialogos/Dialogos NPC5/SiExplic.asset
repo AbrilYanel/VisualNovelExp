@@ -15,7 +15,8 @@ MonoBehaviour:
   speakerName: Vecina triste
   retratoNPC: {fileID: 21300000, guid: e9f45ff3cd9a9e74e8d13c8b93e462a5, type: 3}
   hablaJugador: 0
-  sentence: "Perd\xED a mi gato! Dej\xE9 carteles, pero no entiendo las pistas."
+  sentence: "Perd\xED a mi gato! Me indicaron d\xF3nde buscarlo pero las pistas estan
+    en hiragana y no recuerdo c\xF3mo se leen..."
   hasChoices: 1
   option1Text: "Te ayudar\xE9"
   option2Text: Mejor no...

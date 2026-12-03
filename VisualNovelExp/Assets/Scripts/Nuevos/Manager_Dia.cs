@@ -9,7 +9,7 @@ public class Manager_Dia : MonoBehaviour
     public PlayerProgress playerProgress;
     public JournalData journalData;
 
-    [Header("Ritmo (se calibra en el piloto)")]
+    [Header("Ritmo")]
     public int franjasPorDia = 3;
     public int diaDelFestival = 4;
     public string[] nombresFranjas = { "mañana", "mediodía", "tarde" };
@@ -84,11 +84,11 @@ public class Manager_Dia : MonoBehaviour
         var sb = new System.Text.StringBuilder();
         sb.AppendLine($"<b>Fin del día {Dia}</b>");
         sb.AppendLine();
-        sb.AppendLine($"Palabras nuevas: {palabrasNuevas}  (total: {palabras})");
-        sb.AppendLine($"Monedas: {playerProgress.monedas}  ({signo}{diferencia})");
+        sb.AppendLine($"Palabras nuevas: {palabrasNuevas}  (total: <color=#3DEB57>{palabras}</color>)");
+        sb.AppendLine($"Monedas: {playerProgress.monedas}  ({signo}<color=#3DEB57>{diferencia}</color>)");
         sb.AppendLine($"Comida en casa: {playerProgress.comida}");
         var nec = Manager_Necesidades.I;
-        if (nec) sb.AppendLine($"Hambre {nec.hambre:0} · Energía {nec.energia:0} · Diversión {nec.diversion:0}");
+        if (nec) sb.AppendLine($"<color=#D9B73B>Hambre {nec.hambre:0}</color> - <color=#68D93B>Energía {nec.energia:0}</color> - <color=#E683CF>Diversión {nec.diversion:0}</color>");
         sb.AppendLine();
         sb.AppendLine(TextoFestival(Dia + 1));
 

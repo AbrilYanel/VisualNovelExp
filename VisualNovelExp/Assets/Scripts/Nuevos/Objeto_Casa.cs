@@ -74,12 +74,17 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
             case Accion.Entretener:
                 bool primeraVez = Partida.vistos.Add("mensaje_" + idEvento);
                 string extra = primeraVez ? mensajeExtra : "";
-                Fundido.I.Hacer(() =>
-                {
+              
                     Manager_Necesidades.I.Sumar(Necesidad.Diversion, cantidad);
-                    if (string.IsNullOrEmpty(extra)) Mostrar(palabra + "\nTe divertiste un rato.");
-                    else Mostrar(palabra + "\n\n" + extra, 14f);
-                }, 0.8f);
+                    if (string.IsNullOrEmpty(extra))
+                    {
+                        Mostrar(palabra + "\nTe divertiste un rato.");
+                    }
+                    else
+                    {
+                        MostrarConBoton(palabra + "\n\n" + extra);
+                    }
+               
                 EventosJuego.Emitir(idEvento);
                 break;
 
@@ -114,4 +119,10 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
     {
         if (Mensaje_UI.I) Mensaje_UI.I.Mostrar(texto, segundos);
     }
+
+    void MostrarConBoton(string texto)
+    {
+        if (Mensaje_UI.I) Mensaje_UI.I.MostrarConBoton(texto);
+    }
+
 }

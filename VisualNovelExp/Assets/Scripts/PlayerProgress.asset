@@ -12,23 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64b8975488a81a64da90a379d4572575, type: 3}
   m_Name: PlayerProgress
   m_EditorClassIdentifier: 
-  nivelActual: 1
-  interaccionesCompletadas: 0
+  nivelActual: 3
+  interaccionesCompletadas: 1
   interaccionesPorNivel: 3
-  monedas: 10
+  monedas: 30
   monedaInicial: 10
   comida: 1
   comidaInicial: 1
-  hambre: 35
-  energia: 70
-  diversion: 60
+  hambre: 15
+  energia: 45
+  diversion: 45
   hambreInicial: 35
   energiaInicial: 70
   diversionInicial: 60
   tutorialCompleto: 0
-  npcsCompletados: []
+  npcsCompletados:
+  - NPC 5
   dia: 1
-  franjasUsadas: 0
+  franjasUsadas: 1
   monedasInicioDia: 10
   palabrasInicioDia: 0
   festivalCompletado: 0

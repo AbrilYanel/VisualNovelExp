@@ -1,19 +1,22 @@
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
 
 public class IndicadorInteraccion : MonoBehaviour
 {
     [SerializeField] TMP_Text textoInteraccion;          // texto centrado en el Canvas
-    [SerializeField] float distancia = 2.5f;             // usa la misma distancia que Player_Camera
+    [SerializeField] float distancia = 1f;             // usa la misma distancia que Player_Camera
     [SerializeField] string textoPorDefecto = "Presiona E";
     [Tooltip("Oculta el texto cuando el cursor está libre (diálogos, minijuegos, pausa, journal)")]
     [SerializeField] bool ocultarConCursorLibre = true;
 
     Camera cam;
+    [SerializeField] public Player_Camera jugadorCamara;
 
     void Start()
     {
         cam = Camera.main;
+        distancia = jugadorCamara.interactDistance;
         Mostrar(null);
     }
 
@@ -28,21 +31,22 @@ public class IndicadorInteraccion : MonoBehaviour
         if (cam == null) return null;
         if (ocultarConCursorLibre && Cursor.lockState != CursorLockMode.Locked) return null;
 
-        if (!Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, distancia))
+       /* Debug.DrawRay(cam.transform.position, cam.transform.forward * distancia, Color.red);*/
+
+        if (!Physics.Raycast(cam.transform.position, cam.transform.forward,
+                             out RaycastHit hit, distancia, ~0, QueryTriggerInteraction.Ignore))
             return null;
 
-        // Sirve para el objeto golpeado o cualquiera de sus padres
+       /* Debug.Log($"Golpea: {hit.collider.name} a {hit.distance:F2}");*/
+
         var interactuable = hit.collider.GetComponentInParent<IInteractuable>();
         if (interactuable == null) return null;
 
-        // Si el componente está desactivado (ej.: NPC que no atiende), no muestra nada
         if (interactuable is Behaviour b && !b.isActiveAndEnabled) return null;
 
-        // NPC con su minijuego ya completado (y que no se repite): no muestra nada
         var npc = hit.collider.GetComponentInParent<Interaccion_NPC>();
         if (npc != null && npc.completado && !npc.repetible) return null;
 
-        // Texto propio opcional (ej.: "Presiona E para hablar")
         var mensaje = hit.collider.GetComponentInParent<MensajeInteraccion>();
         if (mensaje != null && !string.IsNullOrEmpty(mensaje.texto)) return mensaje.texto;
 

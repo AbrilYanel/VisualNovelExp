@@ -579528,7 +579528,7 @@ MonoBehaviour:
     idFilaKana: 
   textoFeedback: {fileID: 1949155414}
   botonConfirmar: {fileID: 1751686181}
-  erroresMaximos: 4
+  erroresMaximos: 3
   contenedorVidas: {fileID: 812412690}
   spriteCorazonLleno: {fileID: 21300000, guid: eb499547cf8e15048975bdf522792c47, type: 3}
   spriteCorazonVacio: {fileID: 21300000, guid: b316dc05ffc607847820ffa054420484, type: 3}

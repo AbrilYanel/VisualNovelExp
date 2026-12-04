@@ -18,10 +18,10 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
     public string traduccion = "<b>espejo</b>";
 
     [Header("Según la acción")]
-    public PlayerProgress playerProgress;          // Comer
-    [TextArea(2, 4)] public string mensajeExtra;   // PC: solo la primera vez en la partida
-    public string escenaDestino = "Ciudad";        // Puerta: nombre exacto de la escena
-    public string puntoDestino = "desde_casa";     // Puerta: id del Punto_Aparicion de esa escena
+    public PlayerProgress playerProgress;          
+    [TextArea(2, 4)] public string mensajeExtra;   
+    public string escenaDestino = "Ciudad";       
+    public string puntoDestino = "desde_casa";     
 
     public void Interact()
     {

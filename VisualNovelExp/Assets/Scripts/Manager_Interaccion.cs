@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 
 public class Manager_Interaccion : MonoBehaviour
 {
@@ -48,12 +49,17 @@ public class Manager_Interaccion : MonoBehaviour
     public Nodo_Dialogo nodoSuccessEmparejar;
     public Nodo_Dialogo nodoFailEmparejar;
 
-    [Header("FillBlank / WordOrder NPC4 / NPC7")]
+
+    [Header("FillBlank NPC4")]
     public GameObject minijuego2UI;
     public Manager_Minijuego2 managerMinijuego2;
-    public Nodo_Dialogo nodoSuccess2;
-    public Nodo_Dialogo nodoFail2;
+    [FormerlySerializedAs("nodoSuccess2")] public Nodo_Dialogo nodoSuccessFillBlank;
+    [FormerlySerializedAs("nodoFail2")] public Nodo_Dialogo nodoFailFillBlank;
     public List<PreguntaData> preguntasFillBlank_NPC4;
+
+    [Header("WordOrder NPC7")]
+    public Nodo_Dialogo nodoSuccessWordOrder;
+    public Nodo_Dialogo nodoFailWordOrder;
     public List<PreguntaData> preguntasWordOrder_NPC7;
 
     [Header("VoF NPC1")]
@@ -112,6 +118,7 @@ public class Manager_Interaccion : MonoBehaviour
 
     // control interno
     int minijuegoActivo = 0;
+    bool minijuego2EsWordOrder = false;
     // 1=Emparejar,2=Minijuego2,3=VoF,4=Memorama,5=KanaRush,6=Escritura,8=Quiz
     int minijuegoActivoParaReintento = 0;
     Nodo_Dialogo nodoPostEntrega = null;
@@ -406,6 +413,7 @@ public class Manager_Interaccion : MonoBehaviour
                 break;
             case Nodo_Dialogo.TipoMinijuego.FillBlank:
                 minijuegoActivo = 2;
+                minijuego2EsWordOrder = false;
                 if (managerMinijuego2 && preguntasFillBlank_NPC4 != null)
                     managerMinijuego2.SetPreguntas(preguntasFillBlank_NPC4);
                 if (minijuego2UI) minijuego2UI.SetActive(true);
@@ -413,6 +421,7 @@ public class Manager_Interaccion : MonoBehaviour
                 break;
             case Nodo_Dialogo.TipoMinijuego.WordOrder:
                 minijuegoActivo = 2;
+                minijuego2EsWordOrder = true;
                 if (managerMinijuego2 && preguntasWordOrder_NPC7 != null)
                     managerMinijuego2.SetPreguntas(preguntasWordOrder_NPC7);
                 if (minijuego2UI) minijuego2UI.SetActive(true);
@@ -495,7 +504,7 @@ public class Manager_Interaccion : MonoBehaviour
                 case 3: nodoOk = nodoSuccessVoF; break;
                 case 4: nodoOk = nodoSuccessMemorama; break;
                 case 1: nodoOk = nodoSuccessEmparejar; break;
-                case 2: nodoOk = nodoSuccess2; break;
+                case 2: nodoOk = minijuego2EsWordOrder ? nodoSuccessWordOrder : nodoSuccessFillBlank; break;
                 case 5: nodoOk = nodoSuccessKanaRush; break;
                 case 6: nodoOk = nodoSuccessEscritura; break;
                 case 8: nodoOk = nodoSuccessQuiz; break;
@@ -518,7 +527,7 @@ public class Manager_Interaccion : MonoBehaviour
                 case 3: nodoFail = nodoFailVoF; break;
                 case 4: nodoFail = nodoFailMemorama; break;
                 case 1: nodoFail = nodoFailEmparejar; break;
-                case 2: nodoFail = nodoFail2; break;
+                case 2: nodoFail = minijuego2EsWordOrder ? nodoFailWordOrder : nodoFailFillBlank; break;
                 case 5: nodoFail = nodoFailKanaRush; break;
                 case 6: nodoFail = nodoFailEscritura; break;
                 case 8: nodoFail = nodoFailQuiz; break;

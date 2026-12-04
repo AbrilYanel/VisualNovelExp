@@ -12,16 +12,21 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
     public string idEvento = "objeto";
     public float cantidad = 40f;
 
+    [Header("Sonido")]
+    [Tooltip("Sonido que suena al interactuar con este objeto")]
+    public AudioClip sonido;
+    [Range(0f, 1f)] public float volumen = 1f;
+
     [Header("Palabra que enseña")]
     public string hiragana = "<b>かがみ</b>";
     public string romaji = "<b>kagami</b>";
     public string traduccion = "<b>espejo</b>";
 
     [Header("Según la acción")]
-    public PlayerProgress playerProgress;          
-    [TextArea(2, 4)] public string mensajeExtra;   
-    public string escenaDestino = "Ciudad";       
-    public string puntoDestino = "desde_casa";     
+    public PlayerProgress playerProgress;
+    [TextArea(2, 4)] public string mensajeExtra;
+    public string escenaDestino = "Ciudad";
+    public string puntoDestino = "desde_casa";
 
     public void Interact()
     {
@@ -36,11 +41,13 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
         switch (accion)
         {
             case Accion.SoloPalabra:
+                Reproducir();
                 Mostrar(palabra);
                 EventosJuego.Emitir(idEvento);
                 break;
 
             case Accion.Espejo:
+                Reproducir();
                 Mostrar(palabra + "\nEste eres tú. Presiona C cuando quieras verte.");
                 if (Panel_Personaje.I) Panel_Personaje.I.Abrir();
                 EventosJuego.Emitir(idEvento);
@@ -49,6 +56,7 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
             case Accion.Comer:
                 if (playerProgress != null && playerProgress.ConsumirComida())
                 {
+                    Reproducir();
                     Manager_Necesidades.I.Sumar(Necesidad.Hambre, cantidad);
                     Mostrar(palabra + $"\nComiste. Comida que queda: {playerProgress.comida}");
                     EventosJuego.Emitir(idEvento);
@@ -60,6 +68,7 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
                 break;
 
             case Accion.Dormir:
+                Reproducir();
                 Fundido.I.Hacer(
                     () => Manager_Necesidades.I.Sumar(Necesidad.Energia, 100f),
                     1.2f,
@@ -72,19 +81,20 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
                 break;
 
             case Accion.Entretener:
+                Reproducir();
                 bool primeraVez = Partida.vistos.Add("mensaje_" + idEvento);
                 string extra = primeraVez ? mensajeExtra : "";
-              
-                    Manager_Necesidades.I.Sumar(Necesidad.Diversion, cantidad);
-                    if (string.IsNullOrEmpty(extra))
-                    {
-                        Mostrar(palabra + "\nTe divertiste un rato.");
-                    }
-                    else
-                    {
-                        MostrarConBoton(palabra + "\n\n" + extra);
-                    }
-               
+
+                Manager_Necesidades.I.Sumar(Necesidad.Diversion, cantidad);
+                if (string.IsNullOrEmpty(extra))
+                {
+                    Mostrar(palabra + "\nTe divertiste un rato.");
+                }
+                else
+                {
+                    MostrarConBoton(palabra + "\n\n" + extra);
+                }
+
                 EventosJuego.Emitir(idEvento);
                 break;
 
@@ -94,12 +104,31 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
                     Mostrar("Antes de salir, termina de revisar la casa.");
                     return;
                 }
+                Reproducir();
                 EventosJuego.Emitir(idEvento);
                 EventosJuego.Emitir("cambio_escena", escenaDestino);
                 Punto_Aparicion.siguiente = puntoDestino;
                 Fundido.I.Hacer(() => SceneManager.LoadScene(escenaDestino), 0.2f);
                 break;
         }
+    }
+
+    // Reproduce el sonido en un objeto temporal que sobrevive al cambio de escena
+    // (importante para la puerta, que carga otra escena enseguida).
+    void Reproducir()
+    {
+        if (sonido == null) return;
+
+        var go = new GameObject("Sonido_" + idEvento);
+        DontDestroyOnLoad(go);
+
+        var fuente = go.AddComponent<AudioSource>();
+        fuente.clip = sonido;
+        fuente.volume = volumen;
+        fuente.spatialBlend = 0f; // 2D: se escucha igual sin importar la distancia
+        fuente.Play();
+
+        Destroy(go, sonido.length + 0.1f);
     }
 
     void RegistrarPalabra()
@@ -124,5 +153,4 @@ public class Objeto_Casa : MonoBehaviour, IInteractuable
     {
         if (Mensaje_UI.I) Mensaje_UI.I.MostrarConBoton(texto);
     }
-
 }

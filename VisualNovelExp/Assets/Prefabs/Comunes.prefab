@@ -2005,6 +2005,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   caja: {fileID: 148474470770365489}
   texto: {fileID: 588051957177263050}
+  botonCerrar: {fileID: 0}
 --- !u!114 &6371717647652391106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3042,7 +3043,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3033130862025158042}
   m_HandleRect: {fileID: 6604563703228250443}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -4567,9 +4568,9 @@ RectTransform:
   - {fileID: 1561964013415637792}
   m_Father: {fileID: 1475278215849120370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -36.61115}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 160, y: 73.2223}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6532193831012529419
@@ -4823,7 +4824,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000030517578}
+  m_AnchoredPosition: {x: 0, y: 0.000061035156}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6628515237656379735
@@ -7856,9 +7857,9 @@ RectTransform:
   - {fileID: 2720447220009715611}
   m_Father: {fileID: 1475278215849120370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -309.83344}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 160, y: 73.2223}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3869591299288292214
@@ -8224,7 +8225,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.9771729, y: 4.963318}
+  m_AnchoredPosition: {x: -2.9771729, y: -3.9719238}
   m_SizeDelta: {x: 988.8782, y: 509.9233}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6103643216124330884

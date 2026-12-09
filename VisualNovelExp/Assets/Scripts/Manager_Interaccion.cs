@@ -15,7 +15,6 @@ public class Manager_Interaccion : MonoBehaviour
     void Awake()
     {
         I = this;
-        // Solo la primera escena de la partida resetea el progreso
         if (!Partida.Iniciada)
         {
             Partida.Iniciada = true;
@@ -112,7 +111,6 @@ public class Manager_Interaccion : MonoBehaviour
     [Header("Cerrar Minijuego")]
     [Tooltip("Permite salir con ESC de cualquier minijuego")]
     public bool permitirAbortoConEsc = true;
-    [Tooltip("Texto opcional que se muestra en los minijuegos: 'ESC para salir'")]
     public TextMeshProUGUI textoAyudaSalir; 
     public KeyCode teclaAborto = KeyCode.Escape;
 
@@ -129,9 +127,16 @@ public class Manager_Interaccion : MonoBehaviour
     public Image retratoNPC;               
     public RectTransform retratoJugador;   
     [Range(0f, 1f)] public float opacidadQuienEscucha = 0.55f;
-    [Tooltip("Marco_Retrato del HUD: se oculta mientras hay un diálogo abierto")]
     public GameObject retratoHUD;
 
+    [Header("Feedback de fin de minijuego")]
+    public AudioSource audioFeedback;      // si está vacío se crea solo
+    public AudioClip sonidoCompletado;
+    public AudioClip sonidoIncompleto;
+    public float duracionCartel = 5f;
+    public GameObject panelResultado;
+    public TextMeshProUGUI textoResultado;
+   
     void Start()
     {
         if (dialoguePanel) dialoguePanel.SetActive(false);
@@ -139,6 +144,7 @@ public class Manager_Interaccion : MonoBehaviour
         CerrarTodasUIs();
         ActualizarUIProgreso();
         if (primeraEscena) EventosJuego.Emitir("juego_inicio");
+        if (panelResultado) panelResultado.SetActive(false);
     }
 
     void CerrarTodasUIs()
@@ -191,12 +197,8 @@ public class Manager_Interaccion : MonoBehaviour
             StopAllCoroutines();
             if (dialogueText) dialogueText.text = currentSentence;
             isTyping = false;
-            if (currentNode.endsDialogue)
-            {
-                if (nodoPostEntrega != null) { var t = nodoPostEntrega; nodoPostEntrega = null; StartDialogue(t); }
-                else EndDialogue();
-            }
-            else if (currentNode.hasChoices) ShowChoices();
+            if (currentNode.hasChoices) ShowChoices();
+            else if (currentNode.endsDialogue) TerminarODesviarAPostEntrega();
             else if (currentNode.nextNode != null) StartDialogue(currentNode.nextNode);
             else EndDialogue();
         }
@@ -273,6 +275,7 @@ public class Manager_Interaccion : MonoBehaviour
                 if (Mensaje_UI.I)
                     Mensaje_UI.I.Mostrar("¡La entrevista llegó a tiempo para el festival! Puedes seguir explorando el barrio.", 6f);
             }
+            ActualizarUIProgreso();
         }
     }
 
@@ -286,14 +289,14 @@ public class Manager_Interaccion : MonoBehaviour
             yield return new WaitForSeconds(typingSpeed);
         }
         isTyping = false;
+        if (currentNode.hasChoices) { ShowChoices(); yield break; }
         if (currentNode.endsDialogue)
         {
             yield return new WaitForSeconds(0.8f);
-            if (nodoPostEntrega != null) { var temp = nodoPostEntrega; nodoPostEntrega = null; StartDialogue(temp); yield break; }
-            EndDialogue(); yield break;
+            TerminarODesviarAPostEntrega();
+            yield break;
         }
-        if (currentNode.hasChoices) ShowChoices();
-        else if (currentNode.nextNode != null) { yield return new WaitForSeconds(0.8f); StartDialogue(currentNode.nextNode); }
+        if (currentNode.nextNode != null) { yield return new WaitForSeconds(0.8f); StartDialogue(currentNode.nextNode); }
     }
 
     void ShowChoices()
@@ -302,6 +305,10 @@ public class Manager_Interaccion : MonoBehaviour
         if (choicePanel) choicePanel.SetActive(true);
         if (buttonText1) buttonText1.text = currentNode.option1Text;
         if (buttonText2) buttonText2.text = currentNode.option2Text;
+
+        bool haySegunda = !string.IsNullOrWhiteSpace(currentNode.option2Text);
+        if (button2) button2.gameObject.SetActive(haySegunda);
+
         button1.onClick.RemoveAllListeners();
         button2.onClick.RemoveAllListeners();
         button1.onClick.AddListener(() => ChooseOption(1));
@@ -312,6 +319,13 @@ public class Manager_Interaccion : MonoBehaviour
     {
         if (choicePanel) choicePanel.SetActive(false);
         var nextNode = option == 1 ? currentNode.option1Next : currentNode.option2Next;
+
+        if (nextNode == null)
+        {
+            TerminarODesviarAPostEntrega();
+            return;
+        }
+
         if (nextNode != null)
         {
             if (nextNode.startsMinigame)
@@ -362,16 +376,27 @@ public class Manager_Interaccion : MonoBehaviour
         }
     }
 
+    void TerminarODesviarAPostEntrega()
+    {
+        if (nodoPostEntrega != null)
+        {
+            var t = nodoPostEntrega;
+            nodoPostEntrega = null;
+            StartDialogue(t);
+        }
+        else EndDialogue();
+    }
+
     string TextoEfectosNecesidades()
     {
         var nec = Manager_Necesidades.I;
         if (nec == null) return "";
         var efectos = new List<string>();
-        if (nec.hambre < 50f) efectos.Add("Con hambre: menos tiempo en los desafíos con reloj.");
-        if (nec.energia >= 75f) efectos.Add("Descansado: +1 error permitido.");
-        else if (nec.energia < 50f) efectos.Add("Cansado: −1 error permitido.");
-        if (nec.TodoAlto) efectos.Add("¡En plena forma: +50 % de monedas!");
-        else if (nec.diversion <= 0f) efectos.Add("Aburrido: ganarás la mitad de monedas.");
+        if (nec.hambre < 50f) efectos.Add("<b>Tienes hambre:</b> menos tiempo en los desafíos con timer.");
+        if (nec.energia >= 75f) efectos.Add("<color=#68D93B><b>Energético:</b> +1 error permitido.</color>");
+        else if (nec.energia < 50f) efectos.Add("<b>Estas cansado:</b> −1 error permitido.");
+        if (nec.TodoAlto) efectos.Add("<color=#68D93B><b>¡En plena forma:</b> +50 % de monedas!</color>");
+        else if (nec.diversion <= 0f) efectos.Add("<b>Estas aburrido:</b> ganarás la mitad de monedas.");
         return string.Join("\n", efectos);
     }
 
@@ -479,6 +504,7 @@ public class Manager_Interaccion : MonoBehaviour
         if (Manager_Dia.I) Manager_Dia.I.UsarFranja("minijuego");
 
         float mult = multMonedasPartida;
+        int monedasRecibidas = 0;
         bool esTrabajo = npcActual != null && npcActual.repetible;
 
         if (success)
@@ -487,17 +513,20 @@ public class Manager_Interaccion : MonoBehaviour
             {
                 if (esTrabajo)
                 {
+                    monedasRecibidas = Mathf.RoundToInt(npcActual.pagoTrabajo * mult);
                     playerProgress.GanarMonedas(Mathf.RoundToInt(npcActual.pagoTrabajo * mult));
                 }
                 else
                 {
                     playerProgress.CompletarInteraccion();
+                    monedasRecibidas = Mathf.RoundToInt(recompensaMonedas * mult);
                     playerProgress.GanarMonedas(Mathf.RoundToInt(recompensaMonedas * mult));
                 }
                 ActualizarUIProgreso();
             }
             if (npcActual != null && !esTrabajo) npcActual.MarcarCompletado();
 
+            MostrarFeedbackFinal(true, monedasRecibidas);
             Nodo_Dialogo nodoOk = null;
             switch (juegoTerminado)
             {
@@ -516,10 +545,13 @@ public class Manager_Interaccion : MonoBehaviour
             string clave = "consuelo_" + (npcActual != null ? npcActual.name : juegoTerminado.ToString());
             if (playerProgress != null && !esTrabajo && Partida.vistos.Add(clave))
             {
+
+                monedasRecibidas = Mathf.RoundToInt(recompensaFallo * mult);
                 playerProgress.GanarMonedas(Mathf.RoundToInt(recompensaFallo * mult));
                 ActualizarUIProgreso();
             }
 
+            MostrarFeedbackFinal(false, monedasRecibidas);
             minijuegoActivoParaReintento = juegoTerminado;
             Nodo_Dialogo nodoFail = null;
             switch (juegoTerminado)
@@ -534,6 +566,33 @@ public class Manager_Interaccion : MonoBehaviour
             }
             if (nodoFail != null) StartDialogue(nodoFail); else EndDialogue();
         }
+    }
+
+
+    void MostrarFeedbackFinal(bool success, int monedas)
+    {
+        var clip = success ? sonidoCompletado : sonidoIncompleto;
+        if (clip != null)
+        {
+            if (audioFeedback == null) audioFeedback = gameObject.AddComponent<AudioSource>();
+            audioFeedback.PlayOneShot(clip);
+        }
+
+        if (panelResultado)
+        {
+            string estado = success ? "Completado" : "Incompleto";
+            string cant = monedas == 1 ? "1 moneda" : $"{monedas} monedas";
+
+            if (textoResultado) textoResultado.text = $"{estado}. Recibiste {cant}";
+            panelResultado.SetActive(true);
+            CancelInvoke(nameof(OcultarCartelResultado));
+            Invoke(nameof(OcultarCartelResultado), duracionCartel);
+        }
+    }
+
+    void OcultarCartelResultado()
+    {
+        if (panelResultado) panelResultado.SetActive(false);
     }
 
     public void ReintentarMinijuego()

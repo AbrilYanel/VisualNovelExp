@@ -7,7 +7,6 @@ public class Punto_Aparicion : MonoBehaviour
 
     [Tooltip("inicio, desde_casa, desde_ciudad...")]
     public string id = "inicio";
-    [Tooltip("Uno por escena: se usa si no se llegó por una puerta")]
     public bool porDefecto = false;
     public Transform jugador;
 

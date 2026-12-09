@@ -27,8 +27,18 @@ public class Panel_Vocabulario : MonoBehaviour
 
         var sb = new System.Text.StringBuilder();
         if (palabras != null)
+            
             foreach (var p in palabras)
-                sb.AppendLine($"<size=120%>{p.hiragana}</size>    <b>{p.romaji}</b>    =  {p.traduccion}");
+            {
+                if (p.traduccion != null) 
+                {
+                    sb.AppendLine($"<size=120%>{p.hiragana}</size>    <b>{p.romaji}</b>      {p.traduccion}");
+                }
+                else
+                {
+                    sb.AppendLine($"<size=120%>{p.hiragana}</size>    <b>{p.romaji}</b>    =  {p.traduccion}");
+                }
+            }
         textoLista.text = sb.ToString();
 
         if (textoEstado)

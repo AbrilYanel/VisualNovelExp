@@ -225,6 +225,7 @@ public class Manager_Minijuego : MonoBehaviour
 
     public void ConfirmarResultado()
     {
+        CancelInvoke(nameof(ConfirmarResultado));
         bool exito = parejasCorrectas >= parejas.Count;
         if (exito)
         {

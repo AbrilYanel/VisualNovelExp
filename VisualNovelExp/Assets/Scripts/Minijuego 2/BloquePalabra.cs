@@ -8,13 +8,16 @@ public class BloquePalabra : MonoBehaviour,
 {
     public TextMeshProUGUI texto;
     public string valor;
+    public Transform contenedorOriginal;
 
     private RectTransform rt;
     private Canvas canvas;
-    public Transform contenedorOriginal;
-    private Vector2 posicionOriginal;
     private Image imagenFondo;
     private SlotPalabra slotActual = null;
+
+    private Vector2 anchorMinOrig, anchorMaxOrig, pivotOrig, sizeDeltaOrig;
+    private Vector3 escalaOrig = Vector3.one;
+    private bool formaGuardada = false;
 
     [Header("Colores")]
     public Color colorNormal = Color.white;
@@ -23,8 +26,30 @@ public class BloquePalabra : MonoBehaviour,
     void Awake()
     {
         rt = GetComponent<RectTransform>();
-        canvas = GetComponentInParent<Canvas>();
+        var c = GetComponentInParent<Canvas>();
+        canvas = c != null ? c.rootCanvas : null;
         imagenFondo = GetComponent<Image>();
+        GuardarFormaOriginal();
+    }
+
+    void GuardarFormaOriginal()
+    {
+        if (formaGuardada) return;
+        anchorMinOrig = rt.anchorMin;
+        anchorMaxOrig = rt.anchorMax;
+        pivotOrig = rt.pivot;
+        sizeDeltaOrig = rt.sizeDelta;
+        escalaOrig = rt.localScale == Vector3.zero ? Vector3.one : rt.localScale;
+        formaGuardada = true;
+    }
+
+    void AplicarFormaOriginal()
+    {
+        rt.anchorMin = anchorMinOrig;
+        rt.anchorMax = anchorMaxOrig;
+        rt.pivot = pivotOrig;
+        rt.sizeDelta = sizeDeltaOrig;
+        rt.localScale = escalaOrig;
     }
 
     public void Configurar(string _valor, Transform _contenedorOriginal)
@@ -36,29 +61,30 @@ public class BloquePalabra : MonoBehaviour,
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        posicionOriginal = rt.anchoredPosition;
+        Vector3 posMundo = rt.position;
         imagenFondo.color = colorArrastrando;
 
-        // Si estaba en un slot, liberarlo
+
         if (slotActual != null)
         {
             slotActual.LiberarBloque();
             slotActual = null;
         }
 
-        transform.SetParent(canvas.transform);
+        if (canvas != null) transform.SetParent(canvas.transform, false);
+        AplicarFormaOriginal();            // vuelve a su tamaño normal mientras se arrastra
         transform.SetAsLastSibling();
+        rt.position = posMundo;            // queda justo bajo el cursor
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        rt.anchoredPosition += eventData.delta / canvas.scaleFactor;
+        float escala = canvas != null ? canvas.scaleFactor : 1f;
+        rt.anchoredPosition += eventData.delta / escala;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        imagenFondo.color = colorNormal;
-
         imagenFondo.color = colorNormal;
 
         SlotPalabra slotCercano = EncontrarSlotCercano();
@@ -70,18 +96,28 @@ public class BloquePalabra : MonoBehaviour,
         }
         else
         {
-            // Volver al contenedor de bloques disponibles
-            transform.SetParent(contenedorOriginal);
-            rt.anchoredPosition = Vector2.zero;
-            slotActual = null;
+            VolverAlContenedor();
         }
+    }
+
+    public void VolverAlContenedor()
+    {
+        slotActual = null;
+        transform.SetParent(contenedorOriginal, false);
+        AplicarFormaOriginal();
+        rt.anchoredPosition = Vector2.zero;
+        imagenFondo.color = colorNormal;
+        transform.SetAsLastSibling();
+
+        if (contenedorOriginal is RectTransform c)
+            LayoutRebuilder.ForceRebuildLayoutImmediate(c);
     }
 
     SlotPalabra EncontrarSlotCercano()
     {
         SlotPalabra[] slots = FindObjectsOfType<SlotPalabra>();
         SlotPalabra cercano = null;
-        float distanciaMin = 80f; // distancia máxima para "soltar"
+        float distanciaMin = 80f; // distancia máxima para soltar
 
         foreach (var slot in slots)
         {

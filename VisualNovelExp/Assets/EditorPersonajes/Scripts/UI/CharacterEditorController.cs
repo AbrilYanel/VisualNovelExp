@@ -11,34 +11,25 @@ public class CharacterEditorController : MonoBehaviour
 
     [Header("Escena")]
     public CharacterLookRenderer lookRenderer;
-    public TabBar categoryBar;   // Skin, Hair, Face...
-    public TabBar slotBar;       // Front, Upper back, Ears...
-    public PartGridPanel grid;   // grilla de piezas
+    public TabBar categoryBar;   
+    public TabBar slotBar;       
+    public PartGridPanel grid;   
 
     [Header("Color")]
-    [Tooltip("Versión de este editor. Define la paleta (la toma del renderer: Paleta Alta o Paleta Baja) " +
-             "y se guarda en el personaje para que el juego use la misma")]
+   
     public VersionEditor version = VersionEditor.Alta;
-    // Paleta de esta versión, tomada del CharacterLookRenderer
     ColorPaletteConfig paletas => lookRenderer != null ? lookRenderer.PaletaDe(version) : null;
     public ColorGridPanel colorGrid;
 
-    [Header("Editor simple: slots que solo cambian color")]
-    [Tooltip("En estos slots no se muestran piezas: los colores ocupan el lugar de la grilla (ej: face_pupil)")]
+    [Header("Editor simple")]
     public List<string> slotsSoloColor = new List<string>();
-    [Tooltip("ColorGridPanel ubicado donde está la grilla de piezas")]
     public ColorGridPanel colorGridEnGrilla;
-
-    [Header("Editor simple: piezas permitidas")]
-    [Tooltip("Limita las piezas que muestra la grilla de un slot. Un slot que no está en la lista muestra todas")]
     public List<PiezasPermitidas> piezasPermitidas = new List<PiezasPermitidas>();
 
     [System.Serializable]
     public class PiezasPermitidas
     {
-        [Tooltip("Ej: face_pupil")]
         public string slotId;
-        [Tooltip("IDs que se muestran, en este orden (ej: 001, 101, 102...)")]
         public List<string> itemIds = new List<string>();
     }
 
@@ -53,8 +44,7 @@ public class CharacterEditorController : MonoBehaviour
 
     public string nextSceneName = "MainScene";
 
-    [Header("Personaje inicial (al empezar sin guardado y al resetear)")]
-    [Tooltip("Slots que arrancan con su primera pieza. El resto arranca en 'ninguno'.")]
+    [Header("Personaje inicial")]
     public List<string> defaultSlotIds = new List<string>
     {
         "skin_body",
@@ -64,16 +54,13 @@ public class CharacterEditorController : MonoBehaviour
     };
 
 
-    [Header("Editor simple: peinados armados")]
-    [Tooltip("Slot cuyas piezas son íconos de peinados completos. Solo existe en la config de B")]
+    [Header("Editor simple peinados")]
     public string slotPeinado = "hair_style";
-    [Tooltip("Slots que se reemplazan al elegir un peinado")]
     public List<string> slotsDePelo = new List<string>
     {
         "hair_front", "hair_right_front", "hair_left_front", "hair_upper_back",
         "hair_lower_back", "hair_left_lower", "hair_right_lower"
     };
-    [Tooltip("Qué piezas pone cada ícono. Los slots de pelo que no estén quedan en 'ninguno'")]
     public List<Peinado> peinados = new List<Peinado>();
 
     [System.Serializable]
@@ -89,7 +76,7 @@ public class CharacterEditorController : MonoBehaviour
     private CharacterLook current = new CharacterLook();
     private SlotDefinition currentSlot;
 
-    // ---------- Arranque ----------
+   
 
     void Start()
     {
@@ -114,7 +101,6 @@ public class CharacterEditorController : MonoBehaviour
             current = CreateDefaultLook();
         }
 
-        // En el editor manda la versión de esta escena, no la de un guardado anterior de otra condición
         current.version = version.ToString();
         if (paletas == null)
             Debug.LogWarning($"[EditorController] El renderer no tiene asignada la Paleta {version}.", this);
@@ -135,7 +121,6 @@ public class CharacterEditorController : MonoBehaviour
         OpenCategory(0);
     }
 
-    // ---------- Navegacion ----------
 
     public void OpenCategory(int index)
     {
@@ -144,7 +129,6 @@ public class CharacterEditorController : MonoBehaviour
         var slots = config.categories[index].slots;
         if (slots.Count == 0) return;
 
-        // Primero activar la barra, despues llenarla, y recien ahi ocultarla si no hace falta
         slotBar.gameObject.SetActive(true);
         slotBar.Populate(
             slots.Select(s => s.displayName).ToList(),
@@ -153,7 +137,6 @@ public class CharacterEditorController : MonoBehaviour
 
         OpenSlot(slots[0]);
 
-        // Una categoria con un solo slot (ej: Skin) no necesita barra de subcategorias
         if (slots.Count <= 1) slotBar.gameObject.SetActive(false);
     }
 
@@ -161,7 +144,6 @@ public class CharacterEditorController : MonoBehaviour
     {
         currentSlot = slot;
 
-        // Slot de solo color: los colores van en el lugar de la grilla y la pieza no se puede cambiar
         bool soloColor = EsSoloColor(slot.id);
         grid.gameObject.SetActive(!soloColor);
         if (colorGridEnGrilla) colorGridEnGrilla.gameObject.SetActive(soloColor);
@@ -176,14 +158,13 @@ public class CharacterEditorController : MonoBehaviour
         var items = FiltrarPermitidas(slot.id, library.GetItems(slot.id));
 
         if (EsSlotPeinado(slot.id))
-            grid.Populate(items, false, PeinadoActual(), SelectPeinado);   // sin "ninguno"
+            grid.Populate(items, false, PeinadoActual(), SelectPeinado);   
         else
             grid.Populate(items, slot.canBeEmpty, current.GetItemId(slot.id), entry => SelectPart(slot, entry));
 
         MostrarPaleta(slot);
     }
 
-    // ---------- Piezas permitidas (editor simple) ----------
 
     private List<PartEntry> FiltrarPermitidas(string slotId, IEnumerable<PartEntry> items)
     {
@@ -193,7 +174,6 @@ public class CharacterEditorController : MonoBehaviour
         var regla = piezasPermitidas.Find(r => r.slotId == slotId);
         if (regla == null || regla.itemIds.Count == 0) return lista;
 
-        // Respeta el orden de la lista del Inspector
         var resultado = new List<PartEntry>();
         foreach (string id in regla.itemIds)
         {
@@ -204,7 +184,6 @@ public class CharacterEditorController : MonoBehaviour
         return resultado;
     }
 
-    // ---------- Slots de solo color (editor simple) ----------
 
     private bool EsSoloColor(string slotId)
     {
@@ -226,9 +205,7 @@ public class CharacterEditorController : MonoBehaviour
         colorGridEnGrilla.Populate(grupo, actual, i => SelectColor(grupo, i));
     }
 
-    // ---------- Seleccion ----------
-
-    // entry == null significa "ninguno"
+  
     private void SelectPart(SlotDefinition slot, PartEntry entry)
     {
         current.SetItemId(slot.id, entry?.id);
@@ -237,14 +214,13 @@ public class CharacterEditorController : MonoBehaviour
         EventosJuego.Emitir("editor_seleccion", slot.id + ":" + (entry != null ? entry.id : "none"));
     }
 
-    // ---------- Peinados armados (editor simple) ----------
-
+  
     private bool EsSlotPeinado(string slotId)
     {
         return !string.IsNullOrEmpty(slotPeinado) && peinados.Count > 0 && slotId == slotPeinado;
     }
 
-    // Un clic en el ícono pone todas las piezas del peinado; el ícono no se guarda ni se dibuja
+    // un clic en el ícono pone todas las piezas del peinado, el ícono no se guarda ni se dibuja
     private void SelectPeinado(PartEntry icono)
     {
         if (icono == null) return;
@@ -267,7 +243,7 @@ public class CharacterEditorController : MonoBehaviour
         }
 
         // Primero vuelve al color por defecto todos los grupos que usan los peinados,
-        // así no queda el color del peinado anterior; después pone los de este peinado
+        // así no queda el color del peinado anterior. después pone los de este peinado
         foreach (string grupoId in GruposDeColorDePeinados())
             current.SetColorIndex(grupoId, -1);
         foreach (var c in p.colores)
@@ -276,12 +252,11 @@ public class CharacterEditorController : MonoBehaviour
         // ApplyLook redibuja piezas y colores juntos
         lookRenderer.ApplyLook(current);
 
-        // Un solo registro por clic: es una decisión, no siete
+        // Un solo registro por clic
         ResearchAnalytics.LogEditorInteraction(slotPeinado, icono.id);
         EventosJuego.Emitir("editor_seleccion", slotPeinado + ":" + icono.id);
     }
 
-    // ID del ícono cuyo peinado coincide con el personaje actual (null si ninguno)
     private string PeinadoActual()
     {
         foreach (var p in peinados)
@@ -295,7 +270,6 @@ public class CharacterEditorController : MonoBehaviour
                 if (esperado != actual) { igual = false; break; }
             }
 
-            // También compara los colores: dos peinados pueden usar las mismas piezas
             if (igual)
             {
                 foreach (string grupoId in GruposDeColorDePeinados())
@@ -313,7 +287,6 @@ public class CharacterEditorController : MonoBehaviour
         return null;
     }
 
-    // Todos los grupos de color que usa algún peinado (ej: hair)
     private List<string> GruposDeColorDePeinados()
     {
         return peinados.SelectMany(p => p.colores).Select(c => c.grupoId).Distinct().ToList();
@@ -325,7 +298,7 @@ public class CharacterEditorController : MonoBehaviour
         return grupo != null ? grupo.colorPorDefecto : -1;
     }
 
-    // Muestra la grilla de color si esta subcategoría tiene paleta; si no, la oculta
+    // Muestra la grilla de color si esta subcategoría tiene paleta. sino la oculta
     private void MostrarPaleta(SlotDefinition slot)
     {
         if (colorGrid == null) return;
@@ -347,20 +320,18 @@ public class CharacterEditorController : MonoBehaviour
         EventosJuego.Emitir("editor_color", grupo.id + ":" + indice);
     }
 
-    // ---------- Botones de la escena ----------
 
     public void ResetCharacter()
     {
         string nombre = current.nombre;
         current = CreateDefaultLook();
-        current.nombre = nombre;               // el reset no borra el nombre
+        current.nombre = nombre;               
         lookRenderer.ApplyLook(current);
         if (currentSlot != null) OpenSlot(currentSlot);
         ResearchAnalytics.LogEditorInteraction("reset", "reset_character");
         EventosJuego.Emitir("editor_reset");
     }
 
-    // Botón Reset: primero pregunta
     public void PedirReset()
     {
         if (panelConfirmarReset) panelConfirmarReset.SetActive(true);
@@ -383,7 +354,6 @@ public class CharacterEditorController : MonoBehaviour
     private void GuardarNombre(string texto)
     {
         current.nombre = texto.Trim();
-        // Se registra solo el largo, no el nombre: puede ser el nombre real del participante
         EventosJuego.Emitir("editor_nombre", current.nombre.Length.ToString());
     }
 
@@ -394,7 +364,7 @@ public class CharacterEditorController : MonoBehaviour
 
         if (inputNombre) current.nombre = inputNombre.text.Trim();
         if (string.IsNullOrEmpty(current.nombre)) current.nombre = nombrePorDefecto;
-        current.version = version.ToString();   // el juego usará la paleta de esta versión
+        current.version = version.ToString();   // el juego usa la paleta de esta versión
         CharacterLookSaveSystem.Save(current);
         CharacterLookSaveSystem.DeleteLegacySave();
         Debug.Log($"Guardado: {current}");
@@ -407,7 +377,6 @@ public class CharacterEditorController : MonoBehaviour
 
     public CharacterLook GetCurrentLook() => current;
 
-    // ---------- Auxiliares ----------
 
     private CharacterLook CreateDefaultLook()
     {
@@ -421,7 +390,6 @@ public class CharacterEditorController : MonoBehaviour
         return look;
     }
 
-    // Los slots que no admiten "ninguno" (como skin) siempre tienen que tener una pieza
     private void EnsureRequiredSlots(CharacterLook look)
     {
         foreach (var slot in config.AllSlots())

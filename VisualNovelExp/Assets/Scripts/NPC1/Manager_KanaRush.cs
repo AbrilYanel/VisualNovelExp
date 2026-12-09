@@ -20,8 +20,8 @@ public class Manager_KanaRush : MonoBehaviour
     public Slider barraTiempo;
 
     [Header("Datos")]
-    public List<KanaPregunta> bancoPreguntas; // si está vacío, se genera desde KanaData desbloqueadas
-    public List<KanaData> filasPermitidas; // opcional: filtrar
+    public List<KanaPregunta> bancoPreguntas; 
+    public List<KanaData> filasPermitidas;
 
     [Header("Reglas NPC5 - fila na")]
     public float tiempoPorPregunta = 4.5f;
@@ -87,7 +87,6 @@ public class Manager_KanaRush : MonoBehaviour
             return;
         }
 
-        // elegir pregunta que el jugador tenga desbloqueada
         List<KanaPregunta> disponibles = bancoPreguntas.FindAll(p =>
             string.IsNullOrEmpty(p.idFilaKana) ||
             kanaInventario == null ||

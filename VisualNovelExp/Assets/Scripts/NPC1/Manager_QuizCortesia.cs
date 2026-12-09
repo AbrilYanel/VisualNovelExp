@@ -59,7 +59,7 @@ public class Manager_QuizCortesia : MonoBehaviour
         var p = preguntas[indice];
         bool bloqueada = kanaInventario != null && !string.IsNullOrEmpty(p.idFilaKana) && !kanaInventario.EstaDesbloqueado(p.idFilaKana);
 
-        if (textoSituacion) textoSituacion.text = bloqueada ? "🔒 Contenido bloqueado" : p.situacion;
+        if (textoSituacion) textoSituacion.text = bloqueada ? "Contenido bloqueado" : p.situacion;
         if (textoPregunta) textoPregunta.text = bloqueada ? "Compra la fila " + p.idFilaKana + " en la tienda" : p.pregunta;
         if (textoProgreso) textoProgreso.text = $"{indice + 1}/{preguntas.Count}";
         if (textoFeedback) textoFeedback.text = "";
@@ -71,7 +71,7 @@ public class Manager_QuizCortesia : MonoBehaviour
             int idx = i;
             var obj = Instantiate(botonOpcionPrefab, contenedorOpciones);
             var tmp = obj.GetComponentInChildren<TextMeshProUGUI>();
-            if (tmp) tmp.text = bloqueada ? "🔒" : p.opciones[i];
+            if (tmp) tmp.text = bloqueada ? " " : p.opciones[i];
             var btn = obj.GetComponent<Button>();
             if (btn)
             {

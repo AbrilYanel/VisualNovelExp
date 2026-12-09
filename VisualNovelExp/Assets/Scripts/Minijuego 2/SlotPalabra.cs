@@ -18,16 +18,17 @@ public class SlotPalabra : MonoBehaviour
 
     public void ColocarBloque(BloquePalabra bloque)
     {
-        if (OcupadoPor != null)
-            LiberarBloque();
+        // Si había otro bloque, lo devolvemos a su contenedor
+        if (OcupadoPor != null && OcupadoPor != bloque)
+            OcupadoPor.VolverAlContenedor();
 
         OcupadoPor = bloque;
         RectTransform bloqueRT = bloque.GetComponent<RectTransform>();
-        RectTransform slotRT = GetComponent<RectTransform>();
 
-        bloque.transform.SetParent(transform, false); // false = no mantener posición mundial
+        bloque.transform.SetParent(transform, false);
 
-        // Forzar que ocupe todo el slot
+        // Que ocupe todo el slot, sin heredar escalas raras
+        bloqueRT.localScale = Vector3.one;
         bloqueRT.anchorMin = Vector2.zero;
         bloqueRT.anchorMax = Vector2.one;
         bloqueRT.offsetMin = Vector2.zero;
@@ -36,12 +37,9 @@ public class SlotPalabra : MonoBehaviour
         imagenFondo.color = colorOcupado;
     }
 
+    // Solo libera el slot. El bloque se encarga de moverse (BloquePalabra).
     public void LiberarBloque()
     {
-        if (OcupadoPor == null) return;
-
-        OcupadoPor.transform.SetParent(OcupadoPor.contenedorOriginal);
-        OcupadoPor.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
         OcupadoPor = null;
         imagenFondo.color = colorVacio;
     }

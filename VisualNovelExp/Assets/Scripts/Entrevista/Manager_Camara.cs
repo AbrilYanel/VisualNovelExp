@@ -25,7 +25,7 @@ public class Manager_Camara : MonoBehaviour
     [Header("NPC Entrevistado")]
     public Interaccion_NPC npcEntrevistado;
 
-    const string TEXTO_GRABAR = "Presiona R cerca de Sakamoto-san para empezar la entrevista";
+    const string TEXTO_GRABAR = " ";
 
     // ---------- Estado: vive en PlayerProgress para no perderse al ir a casa y volver ----------
 
@@ -83,8 +83,8 @@ public class Manager_Camara : MonoBehaviour
 
         if (misionTerminada) ActualizarEstado("");
         else if (entrevistaCompletada) ActualizarEstado("Lleva la entrevista al Director");
-        else if (permisoObtenido) ActualizarEstado("Entrevista a Sakamoto-san");
-        else if (tieneCamara) ActualizarEstado("Tienes la cámara: busca a Sakamoto-san");
+        else if (permisoObtenido) ActualizarEstado("Entrevista a Tanaka");
+        else if (tieneCamara) ActualizarEstado("Tienes la cámara: busca a Tanaka");
         else ActualizarEstado("");
     }
 
@@ -94,11 +94,12 @@ public class Manager_Camara : MonoBehaviour
     {
         tieneCamara = true;
         if (iconoCamara) iconoCamara.SetActive(true);
-        ActualizarEstado("Tienes la cámara: busca a Sakamoto-san");
+        ActualizarEstado("Tienes la cámara: busca a Tanaka");
         EventosJuego.Emitir("mision_camara");
 
         if (panelItemRecibido != null)
             StartCoroutine(MostrarPopupItem("カメラ (kamera) · cámara"));
+        RefrescarIndicadores();
     }
 
     public void ObtenerPermiso()
@@ -108,6 +109,8 @@ public class Manager_Camara : MonoBehaviour
         if (textoGrabar) textoGrabar.text = TEXTO_GRABAR;
         ActualizarEstado("Entrevista a la Chica en frente");
         EventosJuego.Emitir("mision_permiso");
+        RefrescarIndicadores();
+
     }
 
     public void CompletarEntrevista(int puntaje)
@@ -119,6 +122,8 @@ public class Manager_Camara : MonoBehaviour
         ActualizarEstado(puntaje >= puntajeMinimoExito
             ? "¡Buena entrevista! Llévala al Director"
             : "Entrevista terminada. Llévala al Director");
+        RefrescarIndicadores();
+
     }
 
     public void EntregarEntrevista()
@@ -137,6 +142,8 @@ public class Manager_Camara : MonoBehaviour
         if (iconoCamara) iconoCamara.SetActive(false);
         if (panelTextoGrabar) panelTextoGrabar.SetActive(false);
         ActualizarEstado("");
+        RefrescarIndicadores();
+
     }
 
     // ---------- Auxiliares ----------
@@ -144,6 +151,11 @@ public class Manager_Camara : MonoBehaviour
     void ActualizarEstado(string mensaje)
     {
         if (textoEstado != null) textoEstado.text = mensaje;
+    }
+
+    void RefrescarIndicadores()
+    {
+        if (Manager_Interaccion.I != null) Manager_Interaccion.I.ActualizarUIProgreso();
     }
 
     System.Collections.IEnumerator MostrarPopupItem(string nombreItem)

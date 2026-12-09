@@ -142,9 +142,20 @@ public class Interaccion_NPC : MonoBehaviour, IInteractuable
     {
         if (indicadorExclamacion == null) return;
 
-
         bool deNoche = !atiendeDeNoche && Manager_Dia.I != null && Manager_Dia.I.EsDeNoche;
-        bool mostrar = !completado && !deNoche &&
+
+        // Estado de la misión de la entrevista
+        bool misionYaResuelta = false;
+        if (playerProgress != null)
+        {
+            if (npcDirector != null)
+                misionYaResuelta = playerProgress.festivalCompletado;      // el Director ya no tiene nada pendiente
+            else if (npcEntrevistado != null)
+                misionYaResuelta = playerProgress.entrevistaCompletada     // ya fue entrevistado
+                                   || playerProgress.festivalCompletado;
+        }
+
+        bool mostrar = !completado && !deNoche && !misionYaResuelta &&
                        playerProgress != null &&
                        playerProgress.PuedeInteractuar(nivelRequerido);
 

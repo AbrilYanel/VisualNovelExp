@@ -20,7 +20,7 @@ public class Manager_VerdaderoFalso : MonoBehaviour
 
     [Header("Datos")]
     public List<PreguntaVoF> preguntas; 
-    [Tooltip("Si fallas 1 sola, perdés – es V/F de una oportunidad")]
+    [Tooltip("Si fallas 1 sola, perdés.")]
     public bool falloInstantaneo = true;
 
     int indice = 0;
@@ -38,7 +38,7 @@ public class Manager_VerdaderoFalso : MonoBehaviour
         [Header("Progresión")]
         public string idFilaKana = "fila_a";
 
-        [Header("Journal (opcional)")]
+        [Header("Journal")]
         public List<PalabraAprendida> palabrasQueEnsena;
     }
 

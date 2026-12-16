@@ -553,195 +553,147 @@ MonoBehaviour:
   - slotId: face_eye_shape
     items:
     - id: 001
-      icon: {fileID: 21300000, guid: 8676db1611fa16148bb672dc4be39fd4, type: 3}
+      icon: {fileID: 21300000, guid: 3bf911803701ae74aa1bddd2f485588c, type: 3}
       sprite: {fileID: 21300000, guid: 8676db1611fa16148bb672dc4be39fd4, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 002
-      icon: {fileID: 21300000, guid: 26480186501e82540858fdb6e4e376de, type: 3}
+      icon: {fileID: 21300000, guid: d0555c4281561cb48987dea91efbef72, type: 3}
       sprite: {fileID: 21300000, guid: 26480186501e82540858fdb6e4e376de, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 003
-      icon: {fileID: 21300000, guid: 004c8c56e4e0d0c4f8a39c853d661311, type: 3}
+      icon: {fileID: 21300000, guid: f1ed78462f6d04146ac96a75098a5ae7, type: 3}
       sprite: {fileID: 21300000, guid: 004c8c56e4e0d0c4f8a39c853d661311, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 004
-      icon: {fileID: 21300000, guid: 113294f69a4182044843ac9e1ce9906e, type: 3}
+      icon: {fileID: 21300000, guid: 420fc746a60db544483eb5b46357a247, type: 3}
       sprite: {fileID: 21300000, guid: 113294f69a4182044843ac9e1ce9906e, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 005
-      icon: {fileID: 21300000, guid: 137b4da3d8c868243acfcf4f286d65ec, type: 3}
+      icon: {fileID: 21300000, guid: 65ebe389b73bcee47937e11a2d745cbc, type: 3}
       sprite: {fileID: 21300000, guid: 137b4da3d8c868243acfcf4f286d65ec, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 006
-      icon: {fileID: 21300000, guid: f85baf14dc71ad243bfc7b890251bf51, type: 3}
+      icon: {fileID: 21300000, guid: 875268e16f6c6bf4c94be8231a69f6ac, type: 3}
       sprite: {fileID: 21300000, guid: f85baf14dc71ad243bfc7b890251bf51, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 007
-      icon: {fileID: 21300000, guid: d579b1a4507a461418249f4c3a880293, type: 3}
+      icon: {fileID: 21300000, guid: 7388f75aba506284ebdde2e42de45dc3, type: 3}
       sprite: {fileID: 21300000, guid: d579b1a4507a461418249f4c3a880293, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 008
-      icon: {fileID: 21300000, guid: cfd58c13bff73b848a7050ee8d243f78, type: 3}
+      icon: {fileID: 21300000, guid: d9ed7976c19a5c0418626f9c3fda9b46, type: 3}
       sprite: {fileID: 21300000, guid: cfd58c13bff73b848a7050ee8d243f78, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 009
-      icon: {fileID: 21300000, guid: 3f238cd76dcfad94fbb2d346c0438512, type: 3}
+      icon: {fileID: 21300000, guid: 0ebbb684c1513e242b66eefb3a0e6883, type: 3}
       sprite: {fileID: 21300000, guid: 3f238cd76dcfad94fbb2d346c0438512, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 010
-      icon: {fileID: 21300000, guid: 31e71a828116f0d4e97620da75fa7eef, type: 3}
+      icon: {fileID: 21300000, guid: b4544ff5655026742b5e2608877ff9b0, type: 3}
       sprite: {fileID: 21300000, guid: 31e71a828116f0d4e97620da75fa7eef, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 011
-      icon: {fileID: 21300000, guid: 93b04304f7a9c704a8b0100134c5c27b, type: 3}
+      icon: {fileID: 21300000, guid: c0afb11429956bb4eaee61ab34528185, type: 3}
       sprite: {fileID: 21300000, guid: 93b04304f7a9c704a8b0100134c5c27b, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 012
-      icon: {fileID: 21300000, guid: 624ce61fd2157b847ab3901526003583, type: 3}
+      icon: {fileID: 21300000, guid: 3ba89414f24585945937148aeff95f53, type: 3}
       sprite: {fileID: 21300000, guid: 624ce61fd2157b847ab3901526003583, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 013
-      icon: {fileID: 21300000, guid: 51dc137d4d9f4ea46b16b1cd92a5247a, type: 3}
+      icon: {fileID: 21300000, guid: 9a43cd3ac8e9a104d9e97d062efca474, type: 3}
       sprite: {fileID: 21300000, guid: 51dc137d4d9f4ea46b16b1cd92a5247a, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 014
-      icon: {fileID: 21300000, guid: 4ad46ee66e99c054c8122323cccee849, type: 3}
+      icon: {fileID: 21300000, guid: 65ec59bdd68ff2341a84268b2fa048b7, type: 3}
       sprite: {fileID: 21300000, guid: 4ad46ee66e99c054c8122323cccee849, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
   - slotId: face_pupil
     items:
     - id: 001
-      icon: {fileID: 21300000, guid: 824a52f304567074fac96a5829183f24, type: 3}
+      icon: {fileID: 21300000, guid: 5c2651f00ffca124aabd9f65c95c36c0, type: 3}
       sprite: {fileID: 21300000, guid: 824a52f304567074fac96a5829183f24, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 002
-      icon: {fileID: 21300000, guid: 593abd4e1e3043f478e83cebaa29bac2, type: 3}
+      icon: {fileID: 21300000, guid: 316c734d7c7004c4a9e1e55221fc8d13, type: 3}
       sprite: {fileID: 21300000, guid: 593abd4e1e3043f478e83cebaa29bac2, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 003
-      icon: {fileID: 21300000, guid: 55fc754bec4588d48904f5309cc8a2f2, type: 3}
+      icon: {fileID: 21300000, guid: 0263901f69c0d1a4ab32f24784ece251, type: 3}
       sprite: {fileID: 21300000, guid: 55fc754bec4588d48904f5309cc8a2f2, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 004
-      icon: {fileID: 21300000, guid: 9228743283bcad64a8fa212fcf7e22c3, type: 3}
+      icon: {fileID: 21300000, guid: 8cd8d56d7624f314989f3588a62bcdc0, type: 3}
       sprite: {fileID: 21300000, guid: 9228743283bcad64a8fa212fcf7e22c3, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 005
-      icon: {fileID: 21300000, guid: b75543a40bfc650489efaf8b13b50fb4, type: 3}
+      icon: {fileID: 21300000, guid: 657572bddab2f7740a26bdafcb79f880, type: 3}
       sprite: {fileID: 21300000, guid: b75543a40bfc650489efaf8b13b50fb4, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 006
-      icon: {fileID: 21300000, guid: b4b58d2f06539294a8199dea69ccbefd, type: 3}
-      sprite: {fileID: 21300000, guid: b4b58d2f06539294a8199dea69ccbefd, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 007
-      icon: {fileID: 21300000, guid: 54a208af29a3d8641abd2eab927f18bc, type: 3}
-      sprite: {fileID: 21300000, guid: 54a208af29a3d8641abd2eab927f18bc, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 008
-      icon: {fileID: 21300000, guid: e4f7794f898728649bdb7991b5dd9cef, type: 3}
-      sprite: {fileID: 21300000, guid: e4f7794f898728649bdb7991b5dd9cef, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 009
-      icon: {fileID: 21300000, guid: 579acd890720a384a98911c9ea129e72, type: 3}
+      icon: {fileID: 21300000, guid: b266bbec5229ff948ba134135dcc4b5b, type: 3}
       sprite: {fileID: 21300000, guid: 579acd890720a384a98911c9ea129e72, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 010
-      icon: {fileID: 21300000, guid: 033b9bf1c3a600b45bdc9201f1f8e268, type: 3}
-      sprite: {fileID: 21300000, guid: 033b9bf1c3a600b45bdc9201f1f8e268, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 011
-      icon: {fileID: 21300000, guid: 5ccc03ec1849a9a4fa2d991885045c86, type: 3}
-      sprite: {fileID: 21300000, guid: 5ccc03ec1849a9a4fa2d991885045c86, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 012
-      icon: {fileID: 21300000, guid: c2c61a55688d82e43b68ac808249edfd, type: 3}
-      sprite: {fileID: 21300000, guid: c2c61a55688d82e43b68ac808249edfd, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 013
-      icon: {fileID: 21300000, guid: 54e57ca94dd13e54598688717c5f686e, type: 3}
+    - id: 007
+      icon: {fileID: 21300000, guid: 916bd3fa9ad730841924b0c43715cca6, type: 3}
       sprite: {fileID: 21300000, guid: 54e57ca94dd13e54598688717c5f686e, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 014
-      icon: {fileID: 21300000, guid: 8e69e2bb10abf10468a7adda445da40a, type: 3}
-      sprite: {fileID: 21300000, guid: 8e69e2bb10abf10468a7adda445da40a, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 015
-      icon: {fileID: 21300000, guid: 752721b74884a77449972185eebe5994, type: 3}
-      sprite: {fileID: 21300000, guid: 752721b74884a77449972185eebe5994, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 016
-      icon: {fileID: 21300000, guid: 19152134cb6f5434582549537a4e7dd5, type: 3}
-      sprite: {fileID: 21300000, guid: 19152134cb6f5434582549537a4e7dd5, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 017
-      icon: {fileID: 21300000, guid: b0717f279be373b4cb9383199a78acaf, type: 3}
+    - id: 008
+      icon: {fileID: 21300000, guid: 1c271d02cff7a1341ac0874219b3793d, type: 3}
       sprite: {fileID: 21300000, guid: b0717f279be373b4cb9383199a78acaf, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 018
-      icon: {fileID: 21300000, guid: b4826d393581ca74094b54b471fe2297, type: 3}
-      sprite: {fileID: 21300000, guid: b4826d393581ca74094b54b471fe2297, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 019
-      icon: {fileID: 21300000, guid: b96bf2573acd5a042a7a0674e5408b27, type: 3}
-      sprite: {fileID: 21300000, guid: b96bf2573acd5a042a7a0674e5408b27, type: 3}
-      tint: {r: 1, g: 1, b: 1, a: 1}
-    - id: 020
-      icon: {fileID: 21300000, guid: ca6b4e1bf70a6fe40999ed834fe06812, type: 3}
-      sprite: {fileID: 21300000, guid: ca6b4e1bf70a6fe40999ed834fe06812, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
   - slotId: face_eye_spark
     items:
     - id: 001
-      icon: {fileID: 21300000, guid: 6fe32e24229bcb349902f27a1c1e5427, type: 3}
+      icon: {fileID: 21300000, guid: dbf039f84f7ec1a488c198747f4f6f2b, type: 3}
       sprite: {fileID: 21300000, guid: 6fe32e24229bcb349902f27a1c1e5427, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 002
-      icon: {fileID: 21300000, guid: 3834b7581628260499c0cad7ab2ea380, type: 3}
+      icon: {fileID: 21300000, guid: 3aa58cbeee59c7f44b277fb49703eb4a, type: 3}
       sprite: {fileID: 21300000, guid: 3834b7581628260499c0cad7ab2ea380, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 003
-      icon: {fileID: 21300000, guid: 5a966ab6187b31440adac542d4cdcbef, type: 3}
+      icon: {fileID: 21300000, guid: 310490dd97cede34ca5a522af266a39b, type: 3}
       sprite: {fileID: 21300000, guid: 5a966ab6187b31440adac542d4cdcbef, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 004
-      icon: {fileID: 21300000, guid: 7b7dc0b44cb5ebe4e8f938d9f479f222, type: 3}
+      icon: {fileID: 21300000, guid: f761f5693bbde134bbee0f9ac9a8d288, type: 3}
       sprite: {fileID: 21300000, guid: 7b7dc0b44cb5ebe4e8f938d9f479f222, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 005
-      icon: {fileID: 21300000, guid: 8c8731e4e137da94b81fb92146d1219d, type: 3}
+      icon: {fileID: 21300000, guid: a5b3b8162efd3f94282d14f9e9009b5a, type: 3}
       sprite: {fileID: 21300000, guid: 8c8731e4e137da94b81fb92146d1219d, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 006
-      icon: {fileID: 21300000, guid: ed0769cda525bc347a3b4643e818e339, type: 3}
+      icon: {fileID: 21300000, guid: cab2009a0a2865b4b8388638eb654ce3, type: 3}
       sprite: {fileID: 21300000, guid: ed0769cda525bc347a3b4643e818e339, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 007
-      icon: {fileID: 21300000, guid: 0272fb9aa4db7f04a9ddb9ef58b2c2a3, type: 3}
+      icon: {fileID: 21300000, guid: 4049c67940e526548a00f23c829e1ce6, type: 3}
       sprite: {fileID: 21300000, guid: 0272fb9aa4db7f04a9ddb9ef58b2c2a3, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 008
-      icon: {fileID: 21300000, guid: 45af52b869c5ca64fb06a810c6b460fc, type: 3}
+      icon: {fileID: 21300000, guid: 7c40c7707a49a9e488792ae6ad24d4d7, type: 3}
       sprite: {fileID: 21300000, guid: 45af52b869c5ca64fb06a810c6b460fc, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 009
-      icon: {fileID: 21300000, guid: ef112a57e195eb146827c5b7e32d7181, type: 3}
+      icon: {fileID: 21300000, guid: feabe8cb8db0ef742976b95481049bfc, type: 3}
       sprite: {fileID: 21300000, guid: ef112a57e195eb146827c5b7e32d7181, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 010
-      icon: {fileID: 21300000, guid: b53ae64cf8b5b714eaaf4d7cadf3f383, type: 3}
+      icon: {fileID: 21300000, guid: f1fd13bea2d44824289e8b44fa736a34, type: 3}
       sprite: {fileID: 21300000, guid: b53ae64cf8b5b714eaaf4d7cadf3f383, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 011
-      icon: {fileID: 21300000, guid: 8b47ff2b53efa2449af2e15bdb3011ec, type: 3}
+      icon: {fileID: 21300000, guid: 9951b1cac61f03b45a3d6f89c1a7c64f, type: 3}
       sprite: {fileID: 21300000, guid: 8b47ff2b53efa2449af2e15bdb3011ec, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 012
-      icon: {fileID: 21300000, guid: a729e98a42389fc408384d74b5ab1efc, type: 3}
+      icon: {fileID: 21300000, guid: 640c7f2e2585f784ba7c3aaf423b6686, type: 3}
       sprite: {fileID: 21300000, guid: a729e98a42389fc408384d74b5ab1efc, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
     - id: 013
-      icon: {fileID: 21300000, guid: 10acd3493f4be144285a2cf663f05b72, type: 3}
+      icon: {fileID: 21300000, guid: 7e19ed1ba985b4f47906f94d9727570d, type: 3}
       sprite: {fileID: 21300000, guid: 10acd3493f4be144285a2cf663f05b72, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
   - slotId: face_blush

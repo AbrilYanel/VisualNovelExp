@@ -6,9 +6,7 @@ using UnityEngine.UI;
 public class PartGridPanel : MonoBehaviour
 {
     [Header("Referencias UI")]
-    [Tooltip("El Content del ScrollView con Grid Layout Group")]
     public Transform buttonContainer;
-    [Tooltip("Prefab del boton. Si tiene un hijo llamado 'Icon' con Image, ahi pone la miniatura")]
     public GameObject buttonPrefab;
 
     [Header("Boton 'ninguno'")]
@@ -21,29 +19,22 @@ public class PartGridPanel : MonoBehaviour
     public Color normalColor = Color.white;
 
     [Header("Tamaño de celda automático")]
-    [Tooltip("Ajusta columnas y cell size del Grid Layout Group segun la cantidad de botones")]
     public bool autoCellSize = true;
-    [Tooltip("Columnas con POCAS opciones (celdas grandes). Tiene que ser menor que Max Columns")]
     public int minColumns = 2;
-    [Tooltip("Columnas con MUCHAS opciones (celdas chicas). Si ni asi entran, se scrollea hacia abajo")]
     public int maxColumns = 7;
-    [Tooltip("Ancho (px) a reservar a la derecha para la barra de scroll vertical. 0 si se superpone")]
     public float scrollbarReserve = 0f;
-    [Tooltip("Una celda nunca sera mas chica que esto (en pixeles)")]
     public float minCellSize = 70f;
-    [Tooltip("Una celda nunca sera mas grande que esto (en pixeles)")]
     public float maxCellSize = 220f;
 
     private readonly List<Button> buttons = new List<Button>();
 
     private GridLayoutGroup grid;
-    private float cellAspect = 1f; // alto / ancho, se toma del cell size original
+    private float cellAspect = 1f; 
     private int lastCount;
 
     private void OnEnable()
     {
-        // Si el panel estaba desactivado al hacer Populate, el ancho del Content
-        // todavia no era valido. Al activarse recalculamos.
+       
         if (lastCount > 0) ApplyCellSize(lastCount);
     }
 
@@ -58,7 +49,6 @@ public class PartGridPanel : MonoBehaviour
         UiUtil.ClearChildren(buttonContainer);
         buttons.Clear();
 
-        // Cantidad total de botones que vamos a mostrar (incluye el "ninguno")
         int count = includeNone ? 1 : 0;
         if (items != null)
         {
@@ -104,7 +94,6 @@ public class PartGridPanel : MonoBehaviour
             return false;
         }
 
-        // Guardamos la proporcion original de la celda para respetarla al escalar
         if (grid.cellSize.x > 0f) cellAspect = grid.cellSize.y / grid.cellSize.x;
         return true;
     }
@@ -113,27 +102,24 @@ public class PartGridPanel : MonoBehaviour
     {
         if (!autoCellSize || count <= 0 || !EnsureGrid()) return;
 
-        // Usamos el Viewport (padre del Content) como area visible
+       
         var area = (buttonContainer.parent as RectTransform) ?? (buttonContainer as RectTransform);
         if (area == null) return;
 
-        // Asegura que los tamaños esten actualizados
         Canvas.ForceUpdateCanvases();
         float usableW = area.rect.width - scrollbarReserve - grid.padding.left - grid.padding.right;
         float usableH = area.rect.height - grid.padding.top - grid.padding.bottom;
-        if (usableW <= 0f || usableH <= 0f) return; // panel todavia inactivo, se reintenta en OnEnable
+        if (usableW <= 0f || usableH <= 0f) return; 
 
         int minCols = Mathf.Max(1, Mathf.Min(minColumns, maxColumns));
         int maxCols = Mathf.Max(minCols, Mathf.Max(minColumns, maxColumns));
 
-        // Probamos de menos a mas columnas y nos quedamos con la primera cantidad
-        // en la que TODOS los botones entran sin scroll (asi las celdas quedan lo mas grandes posible).
-        // Si ninguna entra, usamos el maximo de columnas y se scrollea.
+       
         int columns = minCols;
         for (int c = minCols; c <= maxCols; c++)
         {
             float cellW = CellWidthFor(c, usableW);
-            if (c > minCols && cellW < minCellSize) break; // ya quedarian demasiado chicas
+            if (c > minCols && cellW < minCellSize) break; 
 
             columns = c;
 

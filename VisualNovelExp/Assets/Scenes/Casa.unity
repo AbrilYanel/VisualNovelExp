@@ -23571,9 +23571,11 @@ MonoBehaviour:
   nodoFailEmparejar: {fileID: 0}
   minijuego2UI: {fileID: 0}
   managerMinijuego2: {fileID: 0}
-  nodoSuccess2: {fileID: 0}
-  nodoFail2: {fileID: 0}
+  nodoSuccessFillBlank: {fileID: 0}
+  nodoFailFillBlank: {fileID: 0}
   preguntasFillBlank_NPC4: []
+  nodoSuccessWordOrder: {fileID: 0}
+  nodoFailWordOrder: {fileID: 0}
   preguntasWordOrder_NPC7: []
   vofUI: {fileID: 0}
   managerVoF: {fileID: 0}
@@ -23615,6 +23617,12 @@ MonoBehaviour:
   retratoJugador: {fileID: 0}
   opacidadQuienEscucha: 0.55
   retratoHUD: {fileID: 0}
+  audioFeedback: {fileID: 0}
+  sonidoCompletado: {fileID: 0}
+  sonidoIncompleto: {fileID: 0}
+  duracionCartel: 5
+  panelResultado: {fileID: 0}
+  textoResultado: {fileID: 0}
 --- !u!4 &1120510637
 Transform:
   m_ObjectHideFlags: 0
@@ -49271,6 +49279,41 @@ PrefabInstance:
     - target: {fileID: 7573611192088866177, guid: 672d5acf2c47f564cbf984f388c088cd,
         type: 3}
       propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823608971830513435, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823608971830513435, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823608971830513435, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 660
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823608971830513435, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 40.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823608971830513435, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823608971830513435, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -40.004997
+      objectReference: {fileID: 0}
+    - target: {fileID: 8277299108706726202, guid: 672d5acf2c47f564cbf984f388c088cd,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8780813334596068167, guid: 672d5acf2c47f564cbf984f388c088cd,
